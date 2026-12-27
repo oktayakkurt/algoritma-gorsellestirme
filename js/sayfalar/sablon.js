@@ -16,7 +16,7 @@
   //    İsterseniz kendi fonksiyonunuzu yazın: (durum) => { sahne.innerHTML = ... }
   const oynatici = new Oynatici({ ciz: (durum) => ciz.cubuklar(sahne, durum) });
 
-  document.getElementById('baslik').textContent = `${algo.ad} (${algo.ing})`;
+  document.getElementById('baslik').textContent = (algo.ing ? `${algo.ad} (${algo.ing})` : algo.ad);
   document.getElementById('aciklama').innerHTML =
     `<p>${window.Motor.kacis(algo.aciklama)}</p>` + yardim.karmasiklikTablosu(algo.karmasiklik);
 

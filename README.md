@@ -1,6 +1,6 @@
-# Veri Yapıları
+# Veri Yapıları ve Algoritmalar
 
-Veri yapıları ve algoritmaları (data structures & algorithms) adım adım görselleştiren Türkçe bir site.
+Veri yapıları ve algoritmaları (data structures & algorithms) adım adım görselleştiren Türkçe / İngilizce bir site.
 Kurulum gerekmez: `index.html` dosyasını tarayıcıda açmanız yeterli.
 
 **Canlı site:** https://oktayakkurt.github.io/algoritma-gorsellestirme/
@@ -68,6 +68,16 @@ Ağaç veya graf gibi farklı bir görünüm gerekiyorsa kendi çizim fonksiyonu
 - `sayiListesi(metin, {min, max, enAz, enFazla})` – "5, 3 8" → `[5, 3, 8]`, hatalıysa Türkçe mesajlı `Error`
 - `sayi(metin, {min, max})`, `rastgele(min, max)`, `rastgeleDizi(n, min, max)`, `rastgeleFarkli(n, min, max)`
 - `mesaj(el, metin, 'hata' | 'bilgi')`, `karmasiklikTablosu({ enIyi, ortalama, enKotu, bellek })`
+
+## İki dil (Türkçe / English)
+
+Üst bardaki **English / Türkçe** bağlantısı dili değiştirir; seçim hatırlanır. Adrese `?lang=en` ya da `?lang=tr` eklenerek
+belirli bir dil doğrudan açılabilir. Dil altyapısı `js/dil.js` dosyasındadır (her sayfada `motor.js`'ten önce yüklenir).
+
+- **JavaScript'te:** `D('Türkçe metin', 'English text')`. Algoritma dosyalarında `const { D } = window.Motor;` ile alınır.
+  İngilizce vermezseniz Türkçe metin kullanılır.
+- **HTML'de:** `<h2 data-en="Input">Girdi</h2>`. Ayrıca `data-en-placeholder`, `data-en-aria` ve `data-en-href` desteklenir.
+  İçinde giriş kutusu olan etiketlerde yalnızca yazıyı `<span data-en="...">` içine alın.
 
 ## İpucu
 

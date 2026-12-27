@@ -14,6 +14,7 @@
    ========================================================= */
 (function () {
   'use strict';
+  const D = window.Dil ? window.Dil.D : (tr) => tr;
 
   /** Bir nesnenin derin kopyasını alır (adımlar birbirini etkilemesin diye). */
   function kopya(nesne) {
@@ -80,16 +81,16 @@
     _kontrolleriOlustur(kap) {
       kap.innerHTML = `
         <div class="kontroller">
-          <button data-k="bas" title="Başa dön (Home)" aria-label="Başa dön">${IKON.bas}</button>
-          <button data-k="geri" title="Bir adım geri (←)" aria-label="Bir adım geri">${IKON.geri}</button>
-          <button data-k="oynat" class="oynat" title="Oynat / Duraklat (Boşluk)" aria-label="Oynat">${IKON.oynat}</button>
-          <button data-k="ileri" title="Bir adım ileri (→)" aria-label="Bir adım ileri">${IKON.ileri}</button>
-          <button data-k="son" title="Sona git (End)" aria-label="Sona git">${IKON.son}</button>
+          <button data-k="bas" title="${D('Başa dön', 'Go to start')} (Home)" aria-label="${D('Başa dön', 'Go to start')}">${IKON.bas}</button>
+          <button data-k="geri" title="${D('Bir adım geri', 'Step back')} (←)" aria-label="${D('Bir adım geri', 'Step back')}">${IKON.geri}</button>
+          <button data-k="oynat" class="oynat" title="${D('Oynat / Duraklat (Boşluk)', 'Play / Pause (Space)')}" aria-label="${D('Oynat', 'Play')}">${IKON.oynat}</button>
+          <button data-k="ileri" title="${D('Bir adım ileri', 'Step forward')} (→)" aria-label="${D('Bir adım ileri', 'Step forward')}">${IKON.ileri}</button>
+          <button data-k="son" title="${D('Sona git', 'Go to end')} (End)" aria-label="${D('Sona git', 'Go to end')}">${IKON.son}</button>
         </div>
-        <input class="ilerleme" type="range" min="0" max="0" value="0" aria-label="Adım">
+        <input class="ilerleme" type="range" min="0" max="0" value="0" aria-label="${D('Adım', 'Step')}">
         <span class="adim-sayaci">0 / 0</span>
-        <label class="hiz">Hız <input type="range" min="1" max="10" value="5" aria-label="Hız"></label>
-        <span class="kisayol">Boşluk: oynat · ← →: adım</span>`;
+        <label class="hiz">${D('Hız', 'Speed')} <input type="range" min="1" max="10" value="5" aria-label="${D('Hız', 'Speed')}"></label>
+        <span class="kisayol">${D('Boşluk: oynat · ← →: adım', 'Space: play · ← →: step')}</span>`;
 
       this.btn = {};
       kap.querySelectorAll('[data-k]').forEach((b) => { this.btn[b.dataset.k] = b; });
@@ -200,7 +201,7 @@
     _oynatDugmesi() {
       if (!this.btn) return;
       this.btn.oynat.innerHTML = this.oynuyor ? IKON.duraklat : IKON.oynat;
-      this.btn.oynat.setAttribute('aria-label', this.oynuyor ? 'Duraklat' : 'Oynat');
+      this.btn.oynat.setAttribute('aria-label', this.oynuyor ? D('Duraklat', 'Pause') : D('Oynat', 'Play'));
     }
   }
 
@@ -261,8 +262,8 @@
     sayiListesi(metin, ayar) {
       const { min = 1, max = 99, enAz = 1, enFazla = 20 } = ayar || {};
       const parcalar = String(metin).split(/[\s,;]+/).filter(Boolean);
-      if (parcalar.length < enAz) throw new Error(`En az ${enAz} sayı girin.`);
-      if (parcalar.length > enFazla) throw new Error(`En fazla ${enFazla} sayı girebilirsiniz.`);
+      if (parcalar.length < enAz) throw new Error(D(`En az ${enAz} sayı girin.`, `Enter at least ${enAz} numbers.`));
+      if (parcalar.length > enFazla) throw new Error(D(`En fazla ${enFazla} sayı girebilirsiniz.`, `You can enter at most ${enFazla} numbers.`));
       return parcalar.map((p) => yardim.sayi(p, { min, max }));
     },
 
@@ -271,7 +272,9 @@
       const s = String(metin).trim();
       const n = Number(s);
       if (s === '' || !Number.isInteger(n) || n < min || n > max) {
-        throw new Error(`"${s || '(boş)'}" geçersiz: ${min} ile ${max} arasında bir tam sayı girin.`);
+        throw new Error(D(
+          `"${s || '(boş)'}" geçersiz: ${min} ile ${max} arasında bir tam sayı girin.`,
+          `"${s || '(empty)'}" is not valid: enter a whole number from ${min} to ${max}.`));
       }
       return n;
     },
@@ -300,16 +303,16 @@
     karmasiklikTablosu(k) {
       if (!k) return '';
       const satirlar = [
-        ['En iyi durum (best case)', k.enIyi],
-        ['Ortalama (average case)', k.ortalama],
-        ['En kötü durum (worst case)', k.enKotu],
-        ['Ek bellek (space complexity)', k.bellek],
+        [D('En iyi durum (best case)', 'Best case'), k.enIyi],
+        [D('Ortalama (average case)', 'Average case'), k.ortalama],
+        [D('En kötü durum (worst case)', 'Worst case'), k.enKotu],
+        [D('Ek bellek (space complexity)', 'Extra space'), k.bellek],
       ].filter((s) => s[1]);
       return `<table class="karmasiklik-tablosu">${satirlar
         .map((s) => `<tr><td>${s[0]}</td><td>${kacis(s[1])}</td></tr>`).join('')}</table>`;
     },
   };
 
-  window.Motor = { Kaydedici, Oynatici, ciz, yardim, kopya, kacis };
+  window.Motor = { Kaydedici, Oynatici, ciz, yardim, kopya, kacis, D };
   window.Algoritmalar = window.Algoritmalar || {};
 })();

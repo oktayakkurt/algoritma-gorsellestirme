@@ -1,7 +1,7 @@
 /* Bağlı Liste / Yığın / Kuyruk sayfasının arayüz bağlantıları */
 (function () {
   'use strict';
-  const { Oynatici, yardim, kacis } = window.Motor;
+  const { Oynatici, yardim, kacis, D } = window.Motor;
   const L = window.Algoritmalar.liste;
   const EN_FAZLA = 10;
 
@@ -19,7 +19,7 @@
 
   /* ---------- Çizim ---------- */
   function ciz(d) {
-    const basAd = d.mod === 'yigin' ? 'tepe (top)' : 'baş (head)';
+    const basAd = d.mod === 'yigin' ? D('tepe (top)', 'top') : D('baş (head)', 'head');
     const n = d.dugumler.length;
     const basI = d.basIndeks !== undefined ? d.basIndeks : 0;
     const sonI = d.sonIndeks !== undefined ? d.sonIndeks : n - 1;
@@ -27,14 +27,14 @@
     let html = '<div class="liste-sahne">';
     if (d.bekleyen !== null && d.bekleyen !== undefined) {
       html += `<div class="bekleyen-satir"><div class="kutu yeni">
-        <span class="kutu-etiket">yeni (new)</span><div class="kutu-deger">${kacis(d.bekleyen)}</div><small>&nbsp;</small>
+        <span class="kutu-etiket">${D('yeni (new)', 'new')}</span><div class="kutu-deger">${kacis(d.bekleyen)}</div><small>&nbsp;</small>
       </div></div>`;
     }
     html += '<div class="zincir">';
     d.dugumler.forEach((v, i) => {
       const etiketler = [];
       if (i === basI) etiketler.push(basAd);
-      if (d.mod !== 'yigin' && i === sonI) etiketler.push('son (tail)');
+      if (d.mod !== 'yigin' && i === sonI) etiketler.push(D('son (tail)', 'tail'));
       if (d.isaretci && d.isaretci[i]) etiketler.push(d.isaretci[i]);
       const renk = (d.renk && d.renk[i]) || '';
       html += `<div class="kutu ${renk}">
@@ -46,7 +46,7 @@
     html += `<div class="kutu bos-dugum"><span class="kutu-etiket">${n ? '' : kacis(basAd)}</span>
       <div class="kutu-deger">null</div><small>&nbsp;</small></div>`;
     html += '</div>';
-    if (!n) html += '<p class="bos-liste-notu">Yapı boş. Bir eleman ekleyin.</p>';
+    if (!n) html += `<p class="bos-liste-notu">${D('Yapı boş. Bir eleman ekleyin.', 'The structure is empty. Add an element.')}</p>`;
     html += '</div>';
     sahne.innerHTML = html;
   }
@@ -56,22 +56,22 @@
   /* ---------- İşlem tanımları (moda göre) ---------- */
   const ISLEMLER = {
     liste: [
-      { ad: 'Başa ekle', ing: 'insert head · O(1)', deger: true, f: (v) => L.basaEkle(liste, v, 'liste') },
-      { ad: 'Sona ekle', ing: 'insert tail · O(n)', deger: true, f: (v) => L.sonaEkle(liste, v, 'liste') },
-      { ad: 'Konuma ekle', ing: 'insert at index · O(n)', deger: true, konum: true, f: (v, i) => L.konumaEkle(liste, i, v) },
-      { ad: 'Baştan sil', ing: 'remove head · O(1)', f: () => L.bastanSil(liste, 'liste') },
-      { ad: 'Sondan sil', ing: 'remove tail · O(n)', f: () => L.sondanSil(liste) },
-      { ad: 'Ara', ing: 'search · O(n)', deger: true, ekleme: false, f: (v) => L.ara(liste, v) },
+      { ad: D('Başa ekle', 'Insert at head'), ing: 'O(1)', deger: true, f: (v) => L.basaEkle(liste, v, 'liste') },
+      { ad: D('Sona ekle', 'Insert at tail'), ing: 'O(n)', deger: true, f: (v) => L.sonaEkle(liste, v, 'liste') },
+      { ad: D('Konuma ekle', 'Insert at index'), ing: 'O(n)', deger: true, konum: true, f: (v, i) => L.konumaEkle(liste, i, v) },
+      { ad: D('Baştan sil', 'Remove head'), ing: 'O(1)', f: () => L.bastanSil(liste, 'liste') },
+      { ad: D('Sondan sil', 'Remove tail'), ing: 'O(n)', f: () => L.sondanSil(liste) },
+      { ad: D('Ara', 'Search'), ing: 'O(n)', deger: true, ekleme: false, f: (v) => L.ara(liste, v) },
     ],
     yigin: [
-      { ad: 'Ekle', ing: 'push · O(1)', deger: true, f: (v) => L.basaEkle(liste, v, 'yigin') },
-      { ad: 'Çıkar', ing: 'pop · O(1)', f: () => L.bastanSil(liste, 'yigin') },
-      { ad: 'Tepeye bak', ing: 'peek · O(1)', f: () => L.bak(liste, 'yigin') },
+      { ad: D('Ekle (push)', 'Push'), ing: 'O(1)', deger: true, f: (v) => L.basaEkle(liste, v, 'yigin') },
+      { ad: D('Çıkar (pop)', 'Pop'), ing: 'O(1)', f: () => L.bastanSil(liste, 'yigin') },
+      { ad: D('Tepeye bak (peek)', 'Peek'), ing: 'O(1)', f: () => L.bak(liste, 'yigin') },
     ],
     kuyruk: [
-      { ad: 'Ekle', ing: 'enqueue · O(1)', deger: true, f: (v) => L.sonaEkle(liste, v, 'kuyruk') },
-      { ad: 'Çıkar', ing: 'dequeue · O(1)', f: () => L.bastanSil(liste, 'kuyruk') },
-      { ad: 'Başa bak', ing: 'peek · O(1)', f: () => L.bak(liste, 'kuyruk') },
+      { ad: D('Ekle (enqueue)', 'Enqueue'), ing: 'O(1)', deger: true, f: (v) => L.sonaEkle(liste, v, 'kuyruk') },
+      { ad: D('Çıkar (dequeue)', 'Dequeue'), ing: 'O(1)', f: () => L.bastanSil(liste, 'kuyruk') },
+      { ad: D('Başa bak (peek)', 'Peek'), ing: 'O(1)', f: () => L.bak(liste, 'kuyruk') },
     ],
   };
 
@@ -86,7 +86,7 @@
     }
     const eklemeMi = islem.deger && islem.ekleme !== false;
     if (eklemeMi && liste.length >= EN_FAZLA) {
-      yardim.mesaj(mesajEl, `Ekranda en fazla ${EN_FAZLA} düğüm gösterilebiliyor.`);
+      yardim.mesaj(mesajEl, D(`Ekranda en fazla ${EN_FAZLA} düğüm gösterilebiliyor.`, `At most ${EN_FAZLA} nodes fit on the screen.`));
       return;
     }
     yardim.mesaj(mesajEl, '');
@@ -100,7 +100,7 @@
     mod = yeniMod;
     document.querySelectorAll('#sekmeler button').forEach((b) => b.classList.toggle('secili', b.dataset.mod === mod));
     const bilgi = L.modlar[mod];
-    document.getElementById('baslik').textContent = `${bilgi.ad} (${bilgi.ing})`;
+    document.getElementById('baslik').textContent = (bilgi.ing ? `${bilgi.ad} (${bilgi.ing})` : bilgi.ad);
     document.getElementById('aciklama').innerHTML = `<p>${kacis(bilgi.aciklama)}</p>`;
     konumEtiketi.style.display = mod === 'liste' ? '' : 'none';
 
@@ -116,7 +116,7 @@
       b.addEventListener('click', () => islemYap(islem));
       islemlerEl.appendChild(b);
     });
-    oynatici.goster({ mod, dugumler: liste, renk: {}, isaretci: {}, bekleyen: null }, 'Soldan bir işlem seçin.');
+    oynatici.goster({ mod, dugumler: liste, renk: {}, isaretci: {}, bekleyen: null }, D('Soldan bir işlem seçin.', 'Choose an operation on the left.'));
   }
 
   function olustur() {
@@ -128,7 +128,7 @@
       return;
     }
     yardim.mesaj(mesajEl, '');
-    oynatici.goster({ mod, dugumler: liste, renk: {}, isaretci: {}, bekleyen: null }, 'Yapı oluşturuldu.');
+    oynatici.goster({ mod, dugumler: liste, renk: {}, isaretci: {}, bekleyen: null }, D('Yapı oluşturuldu.', 'Structure created.'));
   }
 
   document.querySelectorAll('#sekmeler button').forEach((b) => b.addEventListener('click', () => modDegistir(b.dataset.mod)));

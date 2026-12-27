@@ -3,89 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>İkili Arama Ağacı · Veri Yapıları</title>
+  <title data-en="Binary Search Tree · Data Structures &amp; Algorithms">İkili Arama Ağacı · Veri Yapıları ve Algoritmalar</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/dil.js"></script>
 </head>
 <body class="viz-sayfa">
   <header class="ust-bar">
-    <a class="logo" href="../index.html"><span class="mark" aria-hidden="true"></span>Veri Yapıları</a>
-    <h1 class="gizli">İkili Arama Ağacı (Binary Search Tree)</h1>
-    <nav class="ust-menu" aria-label="Konular">
-      <a href="../gorsellestirmeler/siralama.html">Sıralama</a>
-      <a href="../gorsellestirmeler/arama.html">Arama</a>
-      <a href="../gorsellestirmeler/liste.html">Liste</a>
-      <a href="../gorsellestirmeler/bst.html" aria-current="page">Ağaç</a>
-      <a href="../gorsellestirmeler/graf.html">Graf</a>
-      <a href="../gorsellestirmeler/sablon.html">Kendi algoritman</a>
+    <a class="logo" href="../index.html"><span class="mark" aria-hidden="true"></span><span data-en="Data Structures &amp; Algorithms">Veri Yapıları ve Algoritmalar</span></a>
+    <h1 class="gizli" data-en="Binary Search Tree">İkili Arama Ağacı (Binary Search Tree)</h1>
+    <nav class="ust-menu" aria-label="Konular" data-en-aria="Topics">
+      <a href="../gorsellestirmeler/siralama.html" data-en="Sorting">Sıralama</a>
+      <a href="../gorsellestirmeler/arama.html" data-en="Search">Arama</a>
+      <a href="../gorsellestirmeler/liste.html" data-en="Lists">Liste</a>
+      <a href="../gorsellestirmeler/bst.html" aria-current="page" data-en="Tree">Ağaç</a>
+      <a href="../gorsellestirmeler/graf.html" data-en="Graph">Graf</a>
+      <a href="../gorsellestirmeler/sablon.html" data-en="Your algorithm">Kendi algoritman</a>
     </nav>
     <div class="ust-eylem">
+      <a class="metin-link" data-dil-degistir href="?lang=en" lang="en">English</a>
       <a class="metin-link" href="https://github.com/oktayakkurt/algoritma-gorsellestirme">GitHub</a>
-      <a class="dugme birincil" href="https://oktayakkurt.github.io/">Ana site</a>
+      <a class="dugme birincil" href="https://oktayakkurt.github.io/" data-en="Main site" data-en-href="https://oktayakkurt.github.io/en/">Ana site</a>
     </div>
   </header>
 
   <main class="viz-duzen">
     <aside class="islem-paneli">
-      <h2>Değer (value)</h2>
+      <h2 data-en="Value">Değer (value)</h2>
       <input id="deger" type="number" min="1" max="99" value="40">
 
-      <h2>İşlemler (Operations)</h2>
+      <h2 data-en="Operations">İşlemler (Operations)</h2>
       <div class="dugme-satiri">
-        <button class="birincil" data-islem="ekle">Ekle (insert)</button>
+        <button class="birincil" data-islem="ekle" data-en="Insert">Ekle (insert)</button>
       </div>
       <div class="dugme-satiri">
-        <button class="ikincil" data-islem="ara">Ara (search)</button>
-        <button class="ikincil" data-islem="sil">Sil (delete)</button>
+        <button class="ikincil" data-islem="ara" data-en="Search">Ara (search)</button>
+        <button class="ikincil" data-islem="sil" data-en="Delete">Sil (delete)</button>
       </div>
 
-      <h2>Dolaşma (Traversal)</h2>
+      <h2 data-en="Traversal">Dolaşma (Traversal)</h2>
       <div class="secim-grubu">
-        <button class="ikincil" data-dolas="inorder">Sıralı (in-order)</button>
-        <button class="ikincil" data-dolas="preorder">Önce kök (pre-order)</button>
-        <button class="ikincil" data-dolas="postorder">Sonra kök (post-order)</button>
+        <button class="ikincil" data-dolas="inorder" data-en="In-order">Sıralı (in-order)</button>
+        <button class="ikincil" data-dolas="preorder" data-en="Pre-order">Önce kök (pre-order)</button>
+        <button class="ikincil" data-dolas="postorder" data-en="Post-order">Sonra kök (post-order)</button>
       </div>
       <p class="mesaj" id="mesaj"></p>
 
-      <h2>Ağacı ayarla</h2>
-      <label>Eklenecek değerler (sırasıyla, en fazla 20)
+      <h2 data-en="Set up the tree">Ağacı ayarla</h2>
+      <label><span data-en="Values to insert (in order, up to 20)">Eklenecek değerler (sırasıyla, en fazla 20)</span>
         <input id="girdi" type="text" autocomplete="off">
       </label>
       <div class="dugme-satiri">
-        <button id="rastgele" class="ikincil">Rastgele</button>
-        <button id="olustur" class="ikincil">Oluştur</button>
-        <button id="temizle" class="ikincil">Boşalt</button>
+        <button id="rastgele" class="ikincil" data-en="Random">Rastgele</button>
+        <button id="olustur" class="ikincil" data-en="Build">Oluştur</button>
+        <button id="temizle" class="ikincil" data-en="Clear">Boşalt</button>
       </div>
 
-      <h2>Hakkında</h2>
+      <h2 data-en="About">Hakkında</h2>
       <div class="aciklama-kutusu">
-        <p>Her düğümün (node) solundaki tüm değerler kendisinden <b>küçük</b>, sağındakiler <b>büyüktür</b>. Bu kural sayesinde arama, ekleme ve silme ağacın yüksekliği (height) kadar sürer: O(h).</p>
-        <p>Dengeli (balanced) bir ağaçta h ≈ log n olur. Sıralı değerler eklenirse ağaç bir zincire dönüşür ve h = n olur (en kötü durum / worst case).</p>
+        <p data-en="For every node, all values in its left subtree are &lt;b&gt;smaller&lt;/b&gt; and all values in its right subtree are &lt;b&gt;larger&lt;/b&gt;. Thanks to this rule, search, insert and delete take time proportional to the height of the tree: O(h).">Her düğümün (node) solundaki tüm değerler kendisinden <b>küçük</b>, sağındakiler <b>büyüktür</b>. Bu kural sayesinde arama, ekleme ve silme ağacın yüksekliği (height) kadar sürer: O(h).</p>
+        <p data-en="In a balanced tree h ≈ log n. If values are inserted in sorted order, the tree turns into a chain and h = n (the worst case).">Dengeli (balanced) bir ağaçta h ≈ log n olur. Sıralı değerler eklenirse ağaç bir zincire dönüşür ve h = n olur (en kötü durum / worst case).</p>
         <table class="karmasiklik-tablosu" id="agac-bilgi"></table>
       </div>
     </aside>
 
     <section class="sahne-alani">
       <div class="sahne-baslik">
-        <strong>İkili Arama Ağacı (BST)</strong>
+        <strong data-en="Binary Search Tree (BST)">İkili Arama Ağacı (BST)</strong>
         <div class="lejant">
-          <span><i class="karsilastir"></i>Karşılaştırılıyor</span>
-          <span><i class="yeni"></i>Yeni düğüm</span>
-          <span><i class="bulundu"></i>Bulundu / ziyaret edildi</span>
-          <span><i class="degistir"></i>Silinecek</span>
-          <span><i class="ardil"></i>Ardıl (successor)</span>
+          <span data-en="&lt;i class=&quot;karsilastir&quot;&gt;&lt;/i&gt;Comparing"><i class="karsilastir"></i>Karşılaştırılıyor</span>
+          <span data-en="&lt;i class=&quot;yeni&quot;&gt;&lt;/i&gt;New node"><i class="yeni"></i>Yeni düğüm</span>
+          <span data-en="&lt;i class=&quot;bulundu&quot;&gt;&lt;/i&gt;Found / visited"><i class="bulundu"></i>Bulundu / ziyaret edildi</span>
+          <span data-en="&lt;i class=&quot;degistir&quot;&gt;&lt;/i&gt;To be deleted"><i class="degistir"></i>Silinecek</span>
+          <span data-en="&lt;i class=&quot;ardil&quot;&gt;&lt;/i&gt;Successor"><i class="ardil"></i>Ardıl (successor)</span>
         </div>
       </div>
       <div id="sahne" class="sahne"></div>
     </section>
 
     <aside class="bilgi-paneli">
-      <h2>Şu an</h2>
+      <h2 data-en="Right now">Şu an</h2>
       <p id="durum-metni" class="durum-metni"></p>
-      <h2>Sözde kod (Pseudocode)</h2>
+      <h2 data-en="Pseudocode">Sözde kod (Pseudocode)</h2>
       <ol id="kod-paneli" class="kod-paneli"></ol>
     </aside>
   </main>

@@ -1,7 +1,7 @@
 /* Graf sayfasının arayüz bağlantıları */
 (function () {
   'use strict';
-  const { Oynatici, yardim, kacis } = window.Motor;
+  const { Oynatici, yardim, kacis, D } = window.Motor;
   const G = window.Algoritmalar.graf;
   const ALGOLAR = { bfs: G.bfs, dfs: G.dfs, dijkstra: G.dijkstra };
 
@@ -48,14 +48,14 @@
     // Sağ panel: veri yapısı ve ziyaret sırası
     const icerik = d.yapi && d.yapi.icerik.length
       ? d.yapi.icerik.map((x) => `<span class="cip">${kacis(x)}</span>`).join('')
-      : '<span class="bos">(boş)</span>';
+      : `<span class="bos">${D('(boş)', '(empty)')}</span>`;
     const sira = d.sira && d.sira.length
       ? d.sira.map((x) => `<span class="cip">${kacis(x)}</span>`).join('')
-      : '<span class="bos">(henüz yok)</span>';
+      : `<span class="bos">${D('(henüz yok)', '(none yet)')}</span>`;
     let html = `<h2>${kacis(d.yapi ? d.yapi.ad : '')}</h2><div class="yapi-seridi">${icerik}</div>
-      <h2>${secili === 'dijkstra' ? 'Kesinleşme sırası' : 'Ziyaret sırası (visit order)'}</h2><div class="yapi-seridi">${sira}</div>`;
+      <h2>${secili === 'dijkstra' ? D('Kesinleşme sırası', 'Settle order') : D('Ziyaret sırası (visit order)', 'Visit order')}</h2><div class="yapi-seridi">${sira}</div>`;
     if (d.mesafe) {
-      html += '<h2>Mesafe tablosu (distance)</h2><table class="mesafe-tablosu"><tr><th>Düğüm</th><th>Mesafe</th></tr>';
+      html += `<h2>${D('Mesafe tablosu (distance)', 'Distance table')}</h2><table class="mesafe-tablosu"><tr><th>${D('Düğüm', 'Node')}</th><th>${D('Mesafe', 'Distance')}</th></tr>`;
       graf.dugumler.forEach((_, i) => {
         const m = d.mesafe[i];
         const kesin = d.dugumRenk && d.dugumRenk[i] === 'kesin';
@@ -76,7 +76,7 @@
     const radyo = etiket.querySelector('input');
     radyo.checked = anahtar === secili;
     etiket.querySelector('strong').textContent = algo.ad;
-    etiket.querySelector('small').textContent = algo.ing;
+    etiket.querySelector('small').textContent = algo.ing || '';
     radyo.addEventListener('change', () => { secili = anahtar; bilgi(); calistir(); });
     secimEl.appendChild(etiket);
   });
@@ -94,7 +94,7 @@
 
   function bilgi() {
     const a = ALGOLAR[secili];
-    document.getElementById('algoritma-basligi').textContent = `${a.ad} (${a.ing})`;
+    document.getElementById('algoritma-basligi').textContent = (a.ing ? `${a.ad} (${a.ing})` : a.ad);
     const el = document.getElementById('algoritma-aciklama');
     el.innerHTML = '';
     const p = document.createElement('p');

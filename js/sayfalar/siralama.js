@@ -1,7 +1,7 @@
 /* Sıralama sayfasının arayüz bağlantıları */
 (function () {
   'use strict';
-  const { Oynatici, ciz, yardim } = window.Motor;
+  const { Oynatici, ciz, yardim, D } = window.Motor;
   const algoritmalar = window.Algoritmalar.siralama;
 
   const sahne = document.getElementById('sahne');
@@ -25,14 +25,14 @@
     radyo.value = anahtar;
     radyo.checked = anahtar === secili;
     etiket.querySelector('strong').textContent = algo.ad;
-    etiket.querySelector('small').textContent = `${algo.ing} · ${algo.karmasiklik.ortalama}`;
+    etiket.querySelector('small').textContent = [algo.ing, algo.karmasiklik.ortalama].filter(Boolean).join(' · ');
     radyo.addEventListener('change', () => { secili = anahtar; algoritmaBilgisi(); calistir(); });
     secimEl.appendChild(etiket);
   });
 
   function algoritmaBilgisi() {
     const a = algoritmalar[secili];
-    baslikEl.textContent = `${a.ad} (${a.ing})`;
+    baslikEl.textContent = (a.ing ? `${a.ad} (${a.ing})` : a.ad);
     aciklamaEl.innerHTML = '';
     const p = document.createElement('p');
     p.textContent = a.aciklama;

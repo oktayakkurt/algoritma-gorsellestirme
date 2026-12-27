@@ -3,64 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bağlı Liste, Yığın, Kuyruk · Veri Yapıları</title>
+  <title data-en="Linked List, Stack, Queue · Data Structures &amp; Algorithms">Bağlı Liste, Yığın, Kuyruk · Veri Yapıları ve Algoritmalar</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/dil.js"></script>
 </head>
 <body class="viz-sayfa">
   <header class="ust-bar">
-    <a class="logo" href="../index.html"><span class="mark" aria-hidden="true"></span>Veri Yapıları</a>
-    <h1 class="gizli">Bağlı Liste (Linked List) · Yığın (Stack) · Kuyruk (Queue)</h1>
-    <nav class="ust-menu" aria-label="Konular">
-      <a href="../gorsellestirmeler/siralama.html">Sıralama</a>
-      <a href="../gorsellestirmeler/arama.html">Arama</a>
-      <a href="../gorsellestirmeler/liste.html" aria-current="page">Liste</a>
-      <a href="../gorsellestirmeler/bst.html">Ağaç</a>
-      <a href="../gorsellestirmeler/graf.html">Graf</a>
-      <a href="../gorsellestirmeler/sablon.html">Kendi algoritman</a>
+    <a class="logo" href="../index.html"><span class="mark" aria-hidden="true"></span><span data-en="Data Structures &amp; Algorithms">Veri Yapıları ve Algoritmalar</span></a>
+    <h1 class="gizli" data-en="Linked List · Stack · Queue">Bağlı Liste (Linked List) · Yığın (Stack) · Kuyruk (Queue)</h1>
+    <nav class="ust-menu" aria-label="Konular" data-en-aria="Topics">
+      <a href="../gorsellestirmeler/siralama.html" data-en="Sorting">Sıralama</a>
+      <a href="../gorsellestirmeler/arama.html" data-en="Search">Arama</a>
+      <a href="../gorsellestirmeler/liste.html" aria-current="page" data-en="Lists">Liste</a>
+      <a href="../gorsellestirmeler/bst.html" data-en="Tree">Ağaç</a>
+      <a href="../gorsellestirmeler/graf.html" data-en="Graph">Graf</a>
+      <a href="../gorsellestirmeler/sablon.html" data-en="Your algorithm">Kendi algoritman</a>
     </nav>
     <div class="ust-eylem">
+      <a class="metin-link" data-dil-degistir href="?lang=en" lang="en">English</a>
       <a class="metin-link" href="https://github.com/oktayakkurt/algoritma-gorsellestirme">GitHub</a>
-      <a class="dugme birincil" href="https://oktayakkurt.github.io/">Ana site</a>
+      <a class="dugme birincil" href="https://oktayakkurt.github.io/" data-en="Main site" data-en-href="https://oktayakkurt.github.io/en/">Ana site</a>
     </div>
   </header>
 
   <main class="viz-duzen">
     <aside class="islem-paneli">
-      <h2>Veri yapısı (Data structure)</h2>
+      <h2 data-en="Data structure">Veri yapısı (Data structure)</h2>
       <div class="sekmeler" id="sekmeler">
-        <button data-mod="liste">Bağlı Liste</button>
-        <button data-mod="yigin">Yığın</button>
-        <button data-mod="kuyruk">Kuyruk</button>
+        <button data-mod="liste" data-en="Linked List">Bağlı Liste</button>
+        <button data-mod="yigin" data-en="Stack">Yığın</button>
+        <button data-mod="kuyruk" data-en="Queue">Kuyruk</button>
       </div>
 
-      <h2>Değerler</h2>
+      <h2 data-en="Values">Değerler</h2>
       <div class="yan-yana">
-        <label>Değer (value)
+        <label><span data-en="Value">Değer (value)</span>
           <input id="deger" type="number" min="0" max="99" value="42">
         </label>
-        <label id="konum-etiketi">Konum (index)
+        <label id="konum-etiketi"><span data-en="Index">Konum (index)</span>
           <input id="konum" type="number" min="0" value="1">
         </label>
       </div>
 
-      <h2>İşlemler (Operations)</h2>
+      <h2 data-en="Operations">İşlemler (Operations)</h2>
       <div class="secim-grubu" id="islemler"></div>
       <p class="mesaj" id="mesaj"></p>
 
-      <h2>Yapıyı ayarla</h2>
-      <label>Başlangıç değerleri (en fazla 10)
+      <h2 data-en="Set up the structure">Yapıyı ayarla</h2>
+      <label><span data-en="Starting values (up to 10)">Başlangıç değerleri (en fazla 10)</span>
         <input id="girdi" type="text" autocomplete="off">
       </label>
       <div class="dugme-satiri">
-        <button id="rastgele" class="ikincil">Rastgele</button>
-        <button id="olustur" class="ikincil">Oluştur</button>
+        <button id="rastgele" class="ikincil" data-en="Random">Rastgele</button>
+        <button id="olustur" class="ikincil" data-en="Build">Oluştur</button>
       </div>
 
-      <h2>Hakkında</h2>
+      <h2 data-en="About">Hakkında</h2>
       <div class="aciklama-kutusu" id="aciklama"></div>
     </aside>
 
@@ -68,19 +70,19 @@
       <div class="sahne-baslik">
         <strong id="baslik"></strong>
         <div class="lejant">
-          <span><i class="aktif"></i>Yeni / gezilen düğüm (node)</span>
-          <span><i class="karsilastir"></i>Karşılaştırılıyor</span>
-          <span><i class="degistir"></i>Silinecek</span>
-          <span><i class="bulundu"></i>Bulundu</span>
+          <span data-en="&lt;i class=&quot;aktif&quot;&gt;&lt;/i&gt;New / visited node"><i class="aktif"></i>Yeni / gezilen düğüm (node)</span>
+          <span data-en="&lt;i class=&quot;karsilastir&quot;&gt;&lt;/i&gt;Comparing"><i class="karsilastir"></i>Karşılaştırılıyor</span>
+          <span data-en="&lt;i class=&quot;degistir&quot;&gt;&lt;/i&gt;To be removed"><i class="degistir"></i>Silinecek</span>
+          <span data-en="&lt;i class=&quot;bulundu&quot;&gt;&lt;/i&gt;Found"><i class="bulundu"></i>Bulundu</span>
         </div>
       </div>
       <div id="sahne" class="sahne"></div>
     </section>
 
     <aside class="bilgi-paneli">
-      <h2>Şu an</h2>
+      <h2 data-en="Right now">Şu an</h2>
       <p id="durum-metni" class="durum-metni"></p>
-      <h2>Sözde kod (Pseudocode)</h2>
+      <h2 data-en="Pseudocode">Sözde kod (Pseudocode)</h2>
       <ol id="kod-paneli" class="kod-paneli"></ol>
     </aside>
   </main>

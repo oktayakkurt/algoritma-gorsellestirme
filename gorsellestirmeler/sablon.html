@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kendi Algoritman · Veri Yapıları</title>
+  <title data-en="Your Own Algorithm · Data Structures &amp; Algorithms">Kendi Algoritman · Veri Yapıları ve Algoritmalar</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/dil.js"></script>
 </head>
 <!--
   ŞABLON SAYFA
@@ -20,40 +21,41 @@
 -->
 <body class="viz-sayfa">
   <header class="ust-bar">
-    <a class="logo" href="../index.html"><span class="mark" aria-hidden="true"></span>Veri Yapıları</a>
-    <h1 class="gizli">Kendi Algoritman (Şablon / Template)</h1>
-    <nav class="ust-menu" aria-label="Konular">
-      <a href="../gorsellestirmeler/siralama.html">Sıralama</a>
-      <a href="../gorsellestirmeler/arama.html">Arama</a>
-      <a href="../gorsellestirmeler/liste.html">Liste</a>
-      <a href="../gorsellestirmeler/bst.html">Ağaç</a>
-      <a href="../gorsellestirmeler/graf.html">Graf</a>
-      <a href="../gorsellestirmeler/sablon.html" aria-current="page">Kendi algoritman</a>
+    <a class="logo" href="../index.html"><span class="mark" aria-hidden="true"></span><span data-en="Data Structures &amp; Algorithms">Veri Yapıları ve Algoritmalar</span></a>
+    <h1 class="gizli" data-en="Your Own Algorithm (Template)">Kendi Algoritman (Şablon / Template)</h1>
+    <nav class="ust-menu" aria-label="Konular" data-en-aria="Topics">
+      <a href="../gorsellestirmeler/siralama.html" data-en="Sorting">Sıralama</a>
+      <a href="../gorsellestirmeler/arama.html" data-en="Search">Arama</a>
+      <a href="../gorsellestirmeler/liste.html" data-en="Lists">Liste</a>
+      <a href="../gorsellestirmeler/bst.html" data-en="Tree">Ağaç</a>
+      <a href="../gorsellestirmeler/graf.html" data-en="Graph">Graf</a>
+      <a href="../gorsellestirmeler/sablon.html" aria-current="page" data-en="Your algorithm">Kendi algoritman</a>
     </nav>
     <div class="ust-eylem">
+      <a class="metin-link" data-dil-degistir href="?lang=en" lang="en">English</a>
       <a class="metin-link" href="https://github.com/oktayakkurt/algoritma-gorsellestirme">GitHub</a>
-      <a class="dugme birincil" href="https://oktayakkurt.github.io/">Ana site</a>
+      <a class="dugme birincil" href="https://oktayakkurt.github.io/" data-en="Main site" data-en-href="https://oktayakkurt.github.io/en/">Ana site</a>
     </div>
   </header>
 
   <main class="viz-duzen">
     <aside class="islem-paneli">
-      <h2>Girdi</h2>
-      <label>Sayılar (virgülle ayırın)
+      <h2 data-en="Input">Girdi</h2>
+      <label><span data-en="Numbers (comma-separated)">Sayılar (virgülle ayırın)</span>
         <input id="girdi" type="text" value="12, 45, 7, 63, 28, 51, 9" autocomplete="off">
       </label>
       <div class="dugme-satiri">
-        <button id="rastgele" class="ikincil">Rastgele</button>
-        <button id="calistir" class="birincil">Çalıştır</button>
+        <button id="rastgele" class="ikincil" data-en="Random">Rastgele</button>
+        <button id="calistir" class="birincil" data-en="Run">Çalıştır</button>
       </div>
       <p class="mesaj" id="mesaj"></p>
 
-      <h2>Hakkında</h2>
+      <h2 data-en="About">Hakkında</h2>
       <div class="aciklama-kutusu" id="aciklama"></div>
 
-      <h2>Nasıl eklerim?</h2>
+      <h2 data-en="How do I add mine?">Nasıl eklerim?</h2>
       <div class="aciklama-kutusu">
-        <p>Bu sayfa bir şablondur (template). Kodu <code>js/algoritmalar/ornek.js</code> ve <code>js/sayfalar/sablon.js</code> dosyalarındadır. Ayrıntılar için <code>README.md</code>'ye bakın.</p>
+        <p data-en="This page is a template. Its code is in &lt;code&gt;js/algoritmalar/ornek.js&lt;/code&gt; and &lt;code&gt;js/sayfalar/sablon.js&lt;/code&gt;. See &lt;code&gt;README.md&lt;/code&gt; for details.">Bu sayfa bir şablondur (template). Kodu <code>js/algoritmalar/ornek.js</code> ve <code>js/sayfalar/sablon.js</code> dosyalarındadır. Ayrıntılar için <code>README.md</code>'ye bakın.</p>
       </div>
     </aside>
 
@@ -61,18 +63,18 @@
       <div class="sahne-baslik">
         <strong id="baslik"></strong>
         <div class="lejant">
-          <span><i class="karsilastir"></i>Karşılaştırılıyor</span>
-          <span><i class="pivot"></i>Şu anki en büyük (max)</span>
-          <span><i class="sirali"></i>Sonuç</span>
+          <span data-en="&lt;i class=&quot;karsilastir&quot;&gt;&lt;/i&gt;Comparing"><i class="karsilastir"></i>Karşılaştırılıyor</span>
+          <span data-en="&lt;i class=&quot;pivot&quot;&gt;&lt;/i&gt;Current maximum"><i class="pivot"></i>Şu anki en büyük (max)</span>
+          <span data-en="&lt;i class=&quot;sirali&quot;&gt;&lt;/i&gt;Result"><i class="sirali"></i>Sonuç</span>
         </div>
       </div>
       <div id="sahne" class="sahne"></div>
     </section>
 
     <aside class="bilgi-paneli">
-      <h2>Şu an</h2>
+      <h2 data-en="Right now">Şu an</h2>
       <p id="durum-metni" class="durum-metni"></p>
-      <h2>Sözde kod (Pseudocode)</h2>
+      <h2 data-en="Pseudocode">Sözde kod (Pseudocode)</h2>
       <ol id="kod-paneli" class="kod-paneli"></ol>
     </aside>
   </main>

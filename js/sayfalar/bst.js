@@ -1,7 +1,7 @@
 /* İkili Arama Ağacı sayfasının arayüz bağlantıları */
 (function () {
   'use strict';
-  const { Oynatici, yardim, kacis } = window.Motor;
+  const { Oynatici, yardim, kacis, D } = window.Motor;
   const B = window.Algoritmalar.bst;
   const EN_FAZLA = 20;
 
@@ -46,13 +46,13 @@
     });
 
     const cikti = d.cikti && d.cikti.length
-      ? '<span>Çıktı (output):</span>' + d.cikti.map((v) => `<span class="cip">${kacis(v)}</span>`).join('')
-      : '<span>Dolaşma (traversal) çıktısı burada görünecek.</span>';
+      ? `<span>${D('Çıktı (output):', 'Output:')}</span>` + d.cikti.map((v) => `<span class="cip">${kacis(v)}</span>`).join('')
+      : `<span>${D('Dolaşma (traversal) çıktısı burada görünecek.', 'Traversal output will appear here.')}</span>`;
 
     sahne.innerHTML = `<div class="agac-sahne">
       <div class="svg-kap">${d.kok
         ? `<svg class="svg-sahne" viewBox="0 0 ${genislik} ${yukseklik}" preserveAspectRatio="xMidYMin meet">${kenarlar}${dugumler}</svg>`
-        : '<div class="bos-sahne-notu">Ağaç boş. Bir değer ekleyin.</div>'}</div>
+        : `<div class="bos-sahne-notu">${D('Ağaç boş. Bir değer ekleyin.', 'The tree is empty. Insert a value.')}</div>`}</div>
       <div class="cikti-seridi yapi-seridi">${cikti}</div>
     </div>`;
   }
@@ -63,9 +63,9 @@
     const n = B.boyut(agac);
     const h = B.yukseklik(agac);
     bilgiEl.innerHTML = `
-      <tr><td>Düğüm sayısı (size)</td><td>${n}</td></tr>
-      <tr><td>Yükseklik (height)</td><td>${h}</td></tr>
-      <tr><td>En iyi yükseklik ⌈log₂(n+1)⌉</td><td>${n ? Math.ceil(Math.log2(n + 1)) : 0}</td></tr>`;
+      <tr><td>${D('Düğüm sayısı (size)', 'Number of nodes')}</td><td>${n}</td></tr>
+      <tr><td>${D('Yükseklik (height)', 'Height')}</td><td>${h}</td></tr>
+      <tr><td>${D('En iyi yükseklik', 'Best possible height')} ⌈log₂(n+1)⌉</td><td>${n ? Math.ceil(Math.log2(n + 1)) : 0}</td></tr>`;
   }
 
   function sonucuYukle(sonuc) {
@@ -90,7 +90,7 @@
     if (v === null) return;
     const islem = b.dataset.islem;
     if (islem === 'ekle' && B.boyut(agac) >= EN_FAZLA) {
-      yardim.mesaj(mesajEl, `En fazla ${EN_FAZLA} düğüm ekleyebilirsiniz.`);
+      yardim.mesaj(mesajEl, D(`En fazla ${EN_FAZLA} düğüm ekleyebilirsiniz.`, `You can add at most ${EN_FAZLA} nodes.`));
       return;
     }
     sonucuYukle(B[islem](agac, v));
@@ -112,7 +112,7 @@
       return;
     }
     yardim.mesaj(mesajEl, '');
-    oynatici.goster({ kok: agac, renk: {}, cikti: [] }, 'Ağaç oluşturuldu. Bir işlem seçin.');
+    oynatici.goster({ kok: agac, renk: {}, cikti: [] }, D('Ağaç oluşturuldu. Bir işlem seçin.', 'Tree built. Choose an operation.'));
     agacBilgisi();
   }
 

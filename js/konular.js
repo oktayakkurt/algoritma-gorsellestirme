@@ -1,73 +1,92 @@
 /* =========================================================
    Ana sayfadaki konu kartları
    Yeni bir görselleştirme eklediğinizde buraya bir nesne ekleyin.
-     baslik     : Türkçe ad
-     ing        : İngilizce ad
+   Metinler iki dillidir: D('Türkçe', 'English')  (D, js/dil.js'ten gelir)
+     baslik     : kartın başlığı
+     ing        : başlığın altındaki ikinci ad (İngilizce modda boş bırakılır)
      aciklama   : kısa açıklama
      sayfa      : görselleştirme sayfasının yolu (yoksa kart "Yakında" görünür)
-     etiketler  : arama kutusunda eşleşecek anahtar kelimeler
+     etiketler  : kartta görünen etiketler (İngilizce terimler)
+     ara        : yalnızca aramada kullanılan ek kelimeler (ör. Türkçe karşılıklar)
      onizleme   : kart resmi → 'cubuk' | 'kutu' | 'liste' | 'agac' | 'graf' | 'hash' | 'heap' | 'kod'
    ========================================================= */
 window.KONULAR = [
   {
-    baslik: 'Sıralama', ing: 'Sorting',
-    aciklama: 'Kabarcık, seçmeli, eklemeli, birleştirmeli ve hızlı sıralamayı adım adım izleyin.',
+    baslik: D('Sıralama', 'Sorting'), ing: D('Sorting', ''),
+    aciklama: D('Kabarcık, seçmeli, eklemeli, birleştirmeli ve hızlı sıralamayı adım adım izleyin.',
+      'Watch bubble, selection, insertion, merge and quick sort step by step.'),
     sayfa: 'gorsellestirmeler/siralama.html',
-    etiketler: ['bubble sort', 'selection sort', 'insertion sort', 'merge sort', 'quick sort', 'dizi'],
+    etiketler: ['bubble sort', 'selection sort', 'insertion sort', 'merge sort', 'quick sort'],
+    ara: ['sıralama', 'dizi'],
     onizleme: 'cubuk',
   },
   {
-    baslik: 'Dizide Arama', ing: 'Searching',
-    aciklama: 'Doğrusal arama (linear search) ve sıralı dizide ikili arama (binary search).',
+    baslik: D('Dizide Arama', 'Searching'), ing: D('Searching', ''),
+    aciklama: D('Doğrusal arama (linear search) ve sıralı dizide ikili arama (binary search).',
+      'Linear search, and binary search on a sorted array.'),
     sayfa: 'gorsellestirmeler/arama.html',
-    etiketler: ['binary search', 'linear search', 'ikili arama', 'doğrusal', 'dizi'],
+    etiketler: ['binary search', 'linear search'],
+    ara: ['ikili arama', 'doğrusal', 'arama'],
     onizleme: 'kutu',
   },
   {
-    baslik: 'Bağlı Liste, Yığın, Kuyruk', ing: 'Linked List, Stack, Queue',
-    aciklama: 'Düğümler (node) ve işaretçiler (pointer): ekleme, silme, arama; LIFO ve FIFO yapılar.',
+    baslik: D('Bağlı Liste, Yığın, Kuyruk', 'Linked List, Stack, Queue'), ing: D('Linked List, Stack, Queue', ''),
+    aciklama: D('Düğümler (node) ve işaretçiler (pointer): ekleme, silme, arama; LIFO ve FIFO yapılar.',
+      'Nodes and pointers: insert, remove and search; LIFO and FIFO structures.'),
     sayfa: 'gorsellestirmeler/liste.html',
-    etiketler: ['linked list', 'stack', 'queue', 'push', 'pop', 'enqueue', 'dequeue', 'lifo', 'fifo'],
+    etiketler: ['linked list', 'stack', 'queue', 'push', 'pop', 'enqueue', 'dequeue'],
+    ara: ['bağlı liste', 'yığın', 'kuyruk'],
     onizleme: 'liste',
   },
   {
-    baslik: 'İkili Arama Ağacı', ing: 'Binary Search Tree',
-    aciklama: 'Ekleme, arama, silme ve in-order / pre-order / post-order dolaşma (traversal).',
+    baslik: D('İkili Arama Ağacı', 'Binary Search Tree'), ing: D('Binary Search Tree', ''),
+    aciklama: D('Ekleme, arama, silme ve in-order / pre-order / post-order dolaşma (traversal).',
+      'Insert, search, delete, and in-order / pre-order / post-order traversal.'),
     sayfa: 'gorsellestirmeler/bst.html',
-    etiketler: ['bst', 'tree', 'ağaç', 'inorder', 'preorder', 'postorder', 'successor'],
+    etiketler: ['bst', 'tree', 'inorder', 'preorder', 'postorder'],
+    ara: ['ağaç', 'ikili arama ağacı'],
     onizleme: 'agac',
   },
   {
-    baslik: 'Graf Dolaşma ve En Kısa Yol', ing: 'Graph Traversal & Shortest Path',
-    aciklama: 'Genişlik öncelikli (BFS), derinlik öncelikli (DFS) arama ve Dijkstra algoritması.',
+    baslik: D('Graf Dolaşma ve En Kısa Yol', 'Graph Traversal & Shortest Path'), ing: D('Graph Traversal & Shortest Path', ''),
+    aciklama: D('Genişlik öncelikli (BFS), derinlik öncelikli (DFS) arama ve Dijkstra algoritması.',
+      'Breadth-first search (BFS), depth-first search (DFS) and Dijkstra\'s algorithm.'),
     sayfa: 'gorsellestirmeler/graf.html',
-    etiketler: ['graph', 'bfs', 'dfs', 'dijkstra', 'shortest path', 'en kısa yol'],
+    etiketler: ['graph', 'bfs', 'dfs', 'dijkstra', 'shortest path'],
+    ara: ['graf', 'en kısa yol'],
     onizleme: 'graf',
   },
   {
-    baslik: 'Kendi Algoritman', ing: 'Template',
-    aciklama: 'Kendi kodunuzu eklemek için başlangıç şablonu. Örnek: en büyük elemanı bulma.',
+    baslik: D('Kendi Algoritman', 'Your Own Algorithm'), ing: D('Template', ''),
+    aciklama: D('Kendi kodunuzu eklemek için başlangıç şablonu. Örnek: en büyük elemanı bulma.',
+      'A starter template for adding your own code. Example: finding the maximum.'),
     sayfa: 'gorsellestirmeler/sablon.html',
-    etiketler: ['şablon', 'template', 'örnek', 'max'],
+    etiketler: ['template', 'max'],
+    ara: ['şablon', 'örnek'],
     onizleme: 'kod',
     kendi: true,
   },
   {
-    baslik: 'Özet Tablosu', ing: 'Hash Table',
-    aciklama: 'Özet fonksiyonu (hash function), çakışma (collision) çözümü: zincirleme ve açık adresleme.',
+    baslik: D('Özet Tablosu', 'Hash Table'), ing: D('Hash Table', ''),
+    aciklama: D('Özet fonksiyonu (hash function), çakışma (collision) çözümü: zincirleme ve açık adresleme.',
+      'Hash functions and collision handling: chaining and open addressing.'),
     etiketler: ['hash', 'hashing', 'collision'],
+    ara: ['özet tablosu'],
     onizleme: 'hash',
   },
   {
-    baslik: 'İkili Yığın', ing: 'Binary Heap',
-    aciklama: 'Öncelik kuyruğu (priority queue), yukarı/aşağı kaydırma (sift up/down) ve yığın sıralaması (heap sort).',
+    baslik: D('İkili Yığın', 'Binary Heap'), ing: D('Binary Heap', ''),
+    aciklama: D('Öncelik kuyruğu (priority queue), yukarı/aşağı kaydırma (sift up/down) ve yığın sıralaması (heap sort).',
+      'Priority queues, sift up / sift down, and heap sort.'),
     etiketler: ['heap', 'priority queue', 'heap sort'],
+    ara: ['ikili yığın'],
     onizleme: 'heap',
   },
   {
-    baslik: 'En Küçük Kapsayan Ağaç', ing: 'Minimum Spanning Tree',
-    aciklama: 'Kruskal ve Prim algoritmaları.',
+    baslik: D('En Küçük Kapsayan Ağaç', 'Minimum Spanning Tree'), ing: D('Minimum Spanning Tree', ''),
+    aciklama: D('Kruskal ve Prim algoritmaları.', 'Kruskal\'s and Prim\'s algorithms.'),
     etiketler: ['mst', 'kruskal', 'prim'],
+    ara: ['kapsayan ağaç'],
     onizleme: 'graf',
   },
 ];

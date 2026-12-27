@@ -334,6 +334,7 @@ input:focus, select:focus { outline: none; border-color: var(--metin); }
   font-family: var(--font);
   font-size: 14px;
 }
+html[lang="en"] .kod-paneli:empty::after { content: "Start an operation."; }
 
 .yapi-seridi { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; align-items: center; }
 .yapi-seridi .cip {
@@ -602,7 +603,7 @@ a.kart:hover h3 span { transform: translateX(3px); }
 .alt-bilgi a { color: var(--metin); }
 
 /* ---------- Dar ekranlar ---------- */
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .ust-menu { display: none; }
   .ust-bar { justify-content: space-between; }
 }

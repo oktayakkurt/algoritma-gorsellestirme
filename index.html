@@ -3,41 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Veri Yapıları · Algoritma Görselleştirme</title>
-  <meta name="description" content="Veri yapılarını ve algoritmaları Türkçe açıklamalarla adım adım izleyin.">
+  <title data-en="Data Structures &amp; Algorithms · Visualizer">Veri Yapıları ve Algoritmalar · Görselleştirme</title>
+  <meta name="description" content="Veri yapılarını ve algoritmaları Türkçe ve İngilizce açıklamalarla adım adım izleyin. Watch data structures and algorithms step by step.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/dil.js"></script>
 </head>
 <body>
   <header class="ust-bar">
-    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Veri Yapıları</a>
-    <nav class="ust-menu" aria-label="Konular">
-      <a href="gorsellestirmeler/siralama.html">Sıralama</a>
-      <a href="gorsellestirmeler/arama.html">Arama</a>
-      <a href="gorsellestirmeler/liste.html">Liste</a>
-      <a href="gorsellestirmeler/bst.html">Ağaç</a>
-      <a href="gorsellestirmeler/graf.html">Graf</a>
-      <a href="gorsellestirmeler/sablon.html">Kendi algoritman</a>
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span><span data-en="Data Structures &amp; Algorithms">Veri Yapıları ve Algoritmalar</span></a>
+    <nav class="ust-menu" aria-label="Konular" data-en-aria="Topics">
+      <a href="gorsellestirmeler/siralama.html" data-en="Sorting">Sıralama</a>
+      <a href="gorsellestirmeler/arama.html" data-en="Search">Arama</a>
+      <a href="gorsellestirmeler/liste.html" data-en="Lists">Liste</a>
+      <a href="gorsellestirmeler/bst.html" data-en="Tree">Ağaç</a>
+      <a href="gorsellestirmeler/graf.html" data-en="Graph">Graf</a>
+      <a href="gorsellestirmeler/sablon.html" data-en="Your algorithm">Kendi algoritman</a>
     </nav>
     <div class="ust-eylem">
+      <a class="metin-link" data-dil-degistir href="?lang=en" lang="en">English</a>
       <a class="metin-link" href="https://github.com/oktayakkurt/algoritma-gorsellestirme">GitHub</a>
-      <a class="dugme birincil" href="https://oktayakkurt.github.io/">Ana site</a>
+      <a class="dugme birincil" href="https://oktayakkurt.github.io/" data-en="Main site" data-en-href="https://oktayakkurt.github.io/en/">Ana site</a>
     </div>
   </header>
 
   <section class="giris">
     <div class="kap">
-      <h1>Veri yapıları ve algoritmalar, adım adım</h1>
-      <p>Her adımda ne olduğunu Türkçe açıklamalarla görün, sözde kodu (pseudocode) satır satır takip edin, istediğiniz yerde durdurup geri sarın.</p>
+      <h1 data-en="Data structures and algorithms, step by step">Veri yapıları ve algoritmalar, adım adım</h1>
+      <p data-en="See what happens at every step with plain explanations, follow the pseudocode line by line, and pause or rewind whenever you like.">Her adımda ne olduğunu Türkçe açıklamalarla görün, sözde kodu (pseudocode) satır satır takip edin, istediğiniz yerde durdurup geri sarın.</p>
       <div class="giris-eylem">
-        <a class="dugme birincil" href="gorsellestirmeler/siralama.html">Sıralamayla başla
+        <a class="dugme birincil" href="gorsellestirmeler/siralama.html"><span data-en="Start with sorting">Sıralamayla başla</span>
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="dugme ikincil" href="#konular">Tüm konular</a>
+        <a class="dugme ikincil" href="#konular" data-en="All topics">Tüm konular</a>
       </div>
     </div>
   </section>
@@ -46,20 +48,20 @@
     <div class="kap">
       <div class="bolum-baslik">
         <div>
-          <h2>Konular</h2>
-          <p>Bir konu seçin; her sayfada oynat, durdur ve geri sar.</p>
+          <h2 data-en="Topics">Konular</h2>
+          <p data-en="Pick a topic; every page lets you play, pause and rewind.">Bir konu seçin; her sayfada oynat, durdur ve geri sar.</p>
         </div>
-        <input id="arama" class="arama-kutusu" type="search" placeholder="Konu ara… (ör. sıralama, stack, bfs)" autocomplete="off" aria-label="Konu ara">
+        <input id="arama" class="arama-kutusu" type="search" placeholder="Konu ara… (ör. sıralama, stack, bfs)" data-en-placeholder="Search topics… (e.g. sorting, stack, bfs)" autocomplete="off" aria-label="Konu ara" data-en-aria="Search topics">
       </div>
       <div class="kart-izgara" id="kartlar"></div>
-      <p class="sonuc-yok" id="sonuc-yok" hidden>Aramanızla eşleşen konu bulunamadı.</p>
+      <p class="sonuc-yok" id="sonuc-yok" hidden data-en="No topics match your search.">Aramanızla eşleşen konu bulunamadı.</p>
     </div>
   </main>
 
   <footer class="alt-bilgi">
     <div class="kap">
-      <span>Klavye: <b>Boşluk</b> oynat / duraklat · <b>← →</b> adım adım · <b>Home / End</b> başa / sona</span>
-      <span><a href="https://oktayakkurt.github.io/">Oktay Akkurt</a> · <a href="https://github.com/oktayakkurt/algoritma-gorsellestirme">Kaynak kod</a></span>
+      <span data-en="Keyboard: &lt;b&gt;Space&lt;/b&gt; play / pause · &lt;b&gt;← →&lt;/b&gt; step · &lt;b&gt;Home / End&lt;/b&gt; start / end">Klavye: <b>Boşluk</b> oynat / duraklat · <b>← →</b> adım adım · <b>Home / End</b> başa / sona</span>
+      <span><a href="https://oktayakkurt.github.io/" data-en-href="https://oktayakkurt.github.io/en/">Oktay Akkurt</a> · <a href="https://github.com/oktayakkurt/algoritma-gorsellestirme" data-en="Source code">Kaynak kod</a></span>
     </div>
   </footer>
 
@@ -69,25 +71,26 @@
       const kap = document.getElementById('kartlar');
       const yok = document.getElementById('sonuc-yok');
       const kacis = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-      const kucult = (s) => s.toLocaleLowerCase('tr');
+      const kucult = (s) => s.toLocaleLowerCase(Dil.kod);
+      const dilEk = Dil.kod === 'en' ? '?lang=en' : '';
 
       window.KONULAR.forEach((k) => {
         const el = document.createElement(k.sayfa ? 'a' : 'div');
         el.className = 'kart' + (k.sayfa ? '' : ' yakinda') + (k.kendi ? ' kendi' : '');
-        if (k.sayfa) el.href = k.sayfa;
+        if (k.sayfa) el.href = k.sayfa + dilEk;
         const cizim = (window.ONIZLEMELER[k.onizleme] || (() => ''))();
         el.innerHTML = `
           <div class="kart-onizleme">
             <svg viewBox="0 0 200 100" aria-hidden="true">${cizim}</svg>
-            ${k.sayfa ? '' : '<span class="rozet">Yakında</span>'}
+            ${k.sayfa ? '' : `<span class="rozet">${D('Yakında', 'Coming soon')}</span>`}
           </div>
           <div class="kart-govde">
             <h3>${kacis(k.baslik)}${k.sayfa ? ' <span aria-hidden="true">→</span>' : ''}</h3>
-            <span class="ingilizce">${kacis(k.ing)}</span>
+            ${k.ing ? `<span class="ingilizce">${kacis(k.ing)}</span>` : ''}
             <p>${kacis(k.aciklama)}</p>
             <div class="etiketler">${(k.etiketler || []).slice(0, 4).map((e) => `<span>${kacis(e)}</span>`).join('')}</div>
           </div>`;
-        el.dataset.ara = kucult([k.baslik, k.ing, k.aciklama].concat(k.etiketler || []).join(' '));
+        el.dataset.ara = kucult([k.baslik, k.ing, k.aciklama].concat(k.etiketler || [], k.ara || []).join(' '));
         kap.appendChild(el);
       });
 
