@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sıralama · AlgoGörsel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="viz-sayfa">
+  <header class="ust-bar">
+    <a class="logo" href="../index.html"><span class="logo-isaret">AG</span>AlgoGörsel</a>
+    <h1 class="sayfa-basligi">Sıralama (Sorting)</h1>
+    <nav><a href="../index.html">← Tüm konular</a></nav>
+  </header>
+
+  <main class="viz-duzen">
+    <aside class="islem-paneli">
+      <h2>Algoritma</h2>
+      <div class="secim-grubu" id="algoritma-secimi"></div>
+
+      <h2>Girdi</h2>
+      <label>Sayılar (1–99, en fazla 20, virgülle ayırın)
+        <input id="girdi" type="text" autocomplete="off">
+      </label>
+      <div class="dugme-satiri">
+        <button id="rastgele" class="ikincil">Rastgele</button>
+        <button id="calistir" class="birincil">Sırala</button>
+      </div>
+      <p class="mesaj" id="mesaj"></p>
+
+      <h2>Hakkında · Karmaşıklık (Complexity)</h2>
+      <div class="aciklama-kutusu" id="algoritma-aciklama"></div>
+    </aside>
+
+    <section class="sahne-alani">
+      <div class="sahne-baslik">
+        <strong id="algoritma-basligi"></strong>
+        <div class="lejant">
+          <span><i class="karsilastir"></i>Karşılaştırılıyor (compare)</span>
+          <span><i class="degistir"></i>Yer değiştiriyor (swap)</span>
+          <span><i class="pivot"></i>Pivot / anahtar (key)</span>
+          <span><i class="sirali"></i>Kesin yerinde (sorted)</span>
+        </div>
+      </div>
+      <div id="sahne" class="sahne"></div>
+    </section>
+
+    <aside class="bilgi-paneli">
+      <h2>Şu an</h2>
+      <p id="durum-metni" class="durum-metni"></p>
+      <h2>Sözde kod (Pseudocode)</h2>
+      <ol id="kod-paneli" class="kod-paneli"></ol>
+    </aside>
+  </main>
+
+  <footer id="kontrol-cubugu" class="kontrol-cubugu"></footer>
+
+  <script src="../js/motor.js"></script>
+  <script src="../js/algoritmalar/siralama.js"></script>
+  <script src="../js/sayfalar/siralama.js"></script>
+</body>
+</html>

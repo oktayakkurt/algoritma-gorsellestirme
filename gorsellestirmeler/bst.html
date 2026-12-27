@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İkili Arama Ağacı · AlgoGörsel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="viz-sayfa">
+  <header class="ust-bar">
+    <a class="logo" href="../index.html"><span class="logo-isaret">AG</span>AlgoGörsel</a>
+    <h1 class="sayfa-basligi">İkili Arama Ağacı (Binary Search Tree)</h1>
+    <nav><a href="../index.html">← Tüm konular</a></nav>
+  </header>
+
+  <main class="viz-duzen">
+    <aside class="islem-paneli">
+      <h2>Değer (value)</h2>
+      <input id="deger" type="number" min="1" max="99" value="40">
+
+      <h2>İşlemler (Operations)</h2>
+      <div class="dugme-satiri">
+        <button class="birincil" data-islem="ekle">Ekle (insert)</button>
+      </div>
+      <div class="dugme-satiri">
+        <button class="ikincil" data-islem="ara">Ara (search)</button>
+        <button class="ikincil" data-islem="sil">Sil (delete)</button>
+      </div>
+
+      <h2>Dolaşma (Traversal)</h2>
+      <div class="secim-grubu">
+        <button class="ikincil" data-dolas="inorder">Sıralı (in-order)</button>
+        <button class="ikincil" data-dolas="preorder">Önce kök (pre-order)</button>
+        <button class="ikincil" data-dolas="postorder">Sonra kök (post-order)</button>
+      </div>
+      <p class="mesaj" id="mesaj"></p>
+
+      <h2>Ağacı ayarla</h2>
+      <label>Eklenecek değerler (sırasıyla, en fazla 20)
+        <input id="girdi" type="text" autocomplete="off">
+      </label>
+      <div class="dugme-satiri">
+        <button id="rastgele" class="ikincil">Rastgele</button>
+        <button id="olustur" class="ikincil">Oluştur</button>
+        <button id="temizle" class="ikincil">Boşalt</button>
+      </div>
+
+      <h2>Hakkında</h2>
+      <div class="aciklama-kutusu">
+        <p>Her düğümün (node) solundaki tüm değerler kendisinden <b>küçük</b>, sağındakiler <b>büyüktür</b>. Bu kural sayesinde arama, ekleme ve silme ağacın yüksekliği (height) kadar sürer: O(h).</p>
+        <p>Dengeli (balanced) bir ağaçta h ≈ log n olur. Sıralı değerler eklenirse ağaç bir zincire dönüşür ve h = n olur (en kötü durum / worst case).</p>
+        <table class="karmasiklik-tablosu" id="agac-bilgi"></table>
+      </div>
+    </aside>
+
+    <section class="sahne-alani">
+      <div class="sahne-baslik">
+        <strong>İkili Arama Ağacı (BST)</strong>
+        <div class="lejant">
+          <span><i class="karsilastir"></i>Karşılaştırılıyor</span>
+          <span><i class="yeni"></i>Yeni düğüm</span>
+          <span><i class="bulundu"></i>Bulundu / ziyaret edildi</span>
+          <span><i class="degistir"></i>Silinecek</span>
+          <span><i class="ardil"></i>Ardıl (successor)</span>
+        </div>
+      </div>
+      <div id="sahne" class="sahne"></div>
+    </section>
+
+    <aside class="bilgi-paneli">
+      <h2>Şu an</h2>
+      <p id="durum-metni" class="durum-metni"></p>
+      <h2>Sözde kod (Pseudocode)</h2>
+      <ol id="kod-paneli" class="kod-paneli"></ol>
+    </aside>
+  </main>
+
+  <footer id="kontrol-cubugu" class="kontrol-cubugu"></footer>
+
+  <script src="../js/motor.js"></script>
+  <script src="../js/algoritmalar/bst.js"></script>
+  <script src="../js/sayfalar/bst.js"></script>
+</body>
+</html>

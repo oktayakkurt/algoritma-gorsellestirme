@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bağlı Liste, Yığın, Kuyruk · AlgoGörsel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="viz-sayfa">
+  <header class="ust-bar">
+    <a class="logo" href="../index.html"><span class="logo-isaret">AG</span>AlgoGörsel</a>
+    <h1 class="sayfa-basligi">Bağlı Liste (Linked List) · Yığın (Stack) · Kuyruk (Queue)</h1>
+    <nav><a href="../index.html">← Tüm konular</a></nav>
+  </header>
+
+  <main class="viz-duzen">
+    <aside class="islem-paneli">
+      <h2>Veri yapısı (Data structure)</h2>
+      <div class="sekmeler" id="sekmeler">
+        <button data-mod="liste">Bağlı Liste</button>
+        <button data-mod="yigin">Yığın</button>
+        <button data-mod="kuyruk">Kuyruk</button>
+      </div>
+
+      <h2>Değerler</h2>
+      <div class="yan-yana">
+        <label>Değer (value)
+          <input id="deger" type="number" min="0" max="99" value="42">
+        </label>
+        <label id="konum-etiketi">Konum (index)
+          <input id="konum" type="number" min="0" value="1">
+        </label>
+      </div>
+
+      <h2>İşlemler (Operations)</h2>
+      <div class="secim-grubu" id="islemler"></div>
+      <p class="mesaj" id="mesaj"></p>
+
+      <h2>Yapıyı ayarla</h2>
+      <label>Başlangıç değerleri (en fazla 10)
+        <input id="girdi" type="text" autocomplete="off">
+      </label>
+      <div class="dugme-satiri">
+        <button id="rastgele" class="ikincil">Rastgele</button>
+        <button id="olustur" class="ikincil">Oluştur</button>
+      </div>
+
+      <h2>Hakkında</h2>
+      <div class="aciklama-kutusu" id="aciklama"></div>
+    </aside>
+
+    <section class="sahne-alani">
+      <div class="sahne-baslik">
+        <strong id="baslik"></strong>
+        <div class="lejant">
+          <span><i class="aktif"></i>Yeni / gezilen düğüm (node)</span>
+          <span><i class="karsilastir"></i>Karşılaştırılıyor</span>
+          <span><i class="degistir"></i>Silinecek</span>
+          <span><i class="bulundu"></i>Bulundu</span>
+        </div>
+      </div>
+      <div id="sahne" class="sahne"></div>
+    </section>
+
+    <aside class="bilgi-paneli">
+      <h2>Şu an</h2>
+      <p id="durum-metni" class="durum-metni"></p>
+      <h2>Sözde kod (Pseudocode)</h2>
+      <ol id="kod-paneli" class="kod-paneli"></ol>
+    </aside>
+  </main>
+
+  <footer id="kontrol-cubugu" class="kontrol-cubugu"></footer>
+
+  <script src="../js/motor.js"></script>
+  <script src="../js/algoritmalar/liste.js"></script>
+  <script src="../js/sayfalar/liste.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kendi Algoritman · AlgoGörsel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!--
+  ŞABLON SAYFA
+  Yeni bir görselleştirme için bu dosyayı kopyalayın, ör. gorsellestirmeler/benim.html
+  Sonra:
+    1) js/algoritmalar/ornek.js'i kopyalayıp kendi algoritmanızı yazın
+    2) Aşağıdaki <script> satırlarını kendi dosyalarınızla değiştirin
+    3) js/konular.js'e bir kart ekleyin, ana sayfada görünsün
+-->
+<body class="viz-sayfa">
+  <header class="ust-bar">
+    <a class="logo" href="../index.html"><span class="logo-isaret">AG</span>AlgoGörsel</a>
+    <h1 class="sayfa-basligi">Kendi Algoritman (Şablon / Template)</h1>
+    <nav><a href="../index.html">← Tüm konular</a></nav>
+  </header>
+
+  <main class="viz-duzen">
+    <aside class="islem-paneli">
+      <h2>Girdi</h2>
+      <label>Sayılar (virgülle ayırın)
+        <input id="girdi" type="text" value="12, 45, 7, 63, 28, 51, 9" autocomplete="off">
+      </label>
+      <div class="dugme-satiri">
+        <button id="rastgele" class="ikincil">Rastgele</button>
+        <button id="calistir" class="birincil">Çalıştır</button>
+      </div>
+      <p class="mesaj" id="mesaj"></p>
+
+      <h2>Hakkında</h2>
+      <div class="aciklama-kutusu" id="aciklama"></div>
+
+      <h2>Nasıl eklerim?</h2>
+      <div class="aciklama-kutusu">
+        <p>Bu sayfa bir şablondur (template). Kodu <code>js/algoritmalar/ornek.js</code> ve <code>js/sayfalar/sablon.js</code> dosyalarındadır. Ayrıntılar için <code>README.md</code>'ye bakın.</p>
+      </div>
+    </aside>
+
+    <section class="sahne-alani">
+      <div class="sahne-baslik">
+        <strong id="baslik"></strong>
+        <div class="lejant">
+          <span><i class="karsilastir"></i>Karşılaştırılıyor</span>
+          <span><i class="pivot"></i>Şu anki en büyük (max)</span>
+          <span><i class="sirali"></i>Sonuç</span>
+        </div>
+      </div>
+      <div id="sahne" class="sahne"></div>
+    </section>
+
+    <aside class="bilgi-paneli">
+      <h2>Şu an</h2>
+      <p id="durum-metni" class="durum-metni"></p>
+      <h2>Sözde kod (Pseudocode)</h2>
+      <ol id="kod-paneli" class="kod-paneli"></ol>
+    </aside>
+  </main>
+
+  <footer id="kontrol-cubugu" class="kontrol-cubugu"></footer>
+
+  <script src="../js/motor.js"></script>
+  <script src="../js/algoritmalar/ornek.js"></script>
+  <script src="../js/sayfalar/sablon.js"></script>
+</body>
+</html>

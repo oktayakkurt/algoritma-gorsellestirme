@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlgoGörsel · Veri Yapıları ve Algoritmaları Görselleştirme</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust-bar">
+    <a class="logo" href="index.html"><span class="logo-isaret">AG</span>AlgoGörsel</a>
+    <nav>
+      <a href="gorsellestirmeler/sablon.html">Kendi algoritmanı ekle</a>
+    </nav>
+  </header>
+
+  <section class="giris">
+    <div class="giris-ic">
+      <h1>Veri yapılarını ve algoritmaları <em>adım adım</em> izleyin.</h1>
+      <p>Her adımda ne olduğunu Türkçe açıklamalarla görün, sözde kodu (pseudocode) satır satır takip edin, istediğiniz yerde durdurup geri sarın.</p>
+      <input id="arama" class="arama-kutusu" type="search" placeholder="Konu ara… (ör. sıralama, stack, bfs)" autocomplete="off">
+    </div>
+  </section>
+
+  <main class="icerik">
+    <div class="kart-izgara" id="kartlar"></div>
+    <p class="sonuc-yok" id="sonuc-yok" hidden>Aramanızla eşleşen konu bulunamadı.</p>
+  </main>
+
+  <footer class="alt-bilgi">
+    Klavye kısayolları: <b>Boşluk</b> oynat/duraklat · <b>← →</b> adım adım · <b>Home / End</b> başa / sona.
+  </footer>
+
+  <script src="js/konular.js"></script>
+  <script>
+    (function () {
+      const kap = document.getElementById('kartlar');
+      const yok = document.getElementById('sonuc-yok');
+      const kacis = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const kucult = (s) => s.toLocaleLowerCase('tr');
+
+      window.KONULAR.forEach((k) => {
+        const el = document.createElement(k.sayfa ? 'a' : 'div');
+        el.className = 'kart' + (k.sayfa ? '' : ' yakinda') + (k.kendi ? ' kendi' : '');
+        if (k.sayfa) el.href = k.sayfa;
+        const cizim = (window.ONIZLEMELER[k.onizleme] || (() => ''))();
+        el.innerHTML = `
+          <div class="kart-onizleme">
+            <svg viewBox="0 0 200 100" aria-hidden="true">${cizim}</svg>
+            ${k.sayfa ? '' : '<span class="rozet">Yakında</span>'}
+          </div>
+          <div class="kart-govde">
+            <h3>${kacis(k.baslik)}</h3>
+            <span class="ingilizce">${kacis(k.ing)}</span>
+            <p>${kacis(k.aciklama)}</p>
+            <div class="etiketler">${(k.etiketler || []).slice(0, 4).map((e) => `<span>${kacis(e)}</span>`).join('')}</div>
+          </div>`;
+        el.dataset.ara = kucult([k.baslik, k.ing, k.aciklama].concat(k.etiketler || []).join(' '));
+        kap.appendChild(el);
+      });
+
+      document.getElementById('arama').addEventListener('input', (e) => {
+        const q = kucult(e.target.value.trim());
+        let gorunen = 0;
+        kap.querySelectorAll('.kart').forEach((el) => {
+          const eslesir = !q || el.dataset.ara.includes(q);
+          el.hidden = !eslesir;
+          if (eslesir) gorunen++;
+        });
+        yok.hidden = gorunen > 0;
+      });
+    })();
+  </script>
+</body>
+</html>

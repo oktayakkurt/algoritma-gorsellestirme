@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graf Dolaşma · AlgoGörsel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="viz-sayfa">
+  <header class="ust-bar">
+    <a class="logo" href="../index.html"><span class="logo-isaret">AG</span>AlgoGörsel</a>
+    <h1 class="sayfa-basligi">Graf Dolaşma (Graph Traversal) ve En Kısa Yol (Shortest Path)</h1>
+    <nav><a href="../index.html">← Tüm konular</a></nav>
+  </header>
+
+  <main class="viz-duzen">
+    <aside class="islem-paneli">
+      <h2>Algoritma</h2>
+      <div class="secim-grubu" id="algoritma-secimi"></div>
+
+      <h2>Graf (Graph)</h2>
+      <label>Örnek graf
+        <select id="ornek"></select>
+      </label>
+      <label>Başlangıç düğümü (source)
+        <select id="baslangic"></select>
+      </label>
+      <div class="dugme-satiri">
+        <button id="calistir" class="birincil">Çalıştır</button>
+      </div>
+      <p class="mesaj" id="mesaj"></p>
+
+      <h2>Hakkında · Karmaşıklık (Complexity)</h2>
+      <div class="aciklama-kutusu" id="algoritma-aciklama"></div>
+      <p class="aciklama-kutusu">V: düğüm (vertex) sayısı · E: kenar (edge) sayısı</p>
+    </aside>
+
+    <section class="sahne-alani">
+      <div class="sahne-baslik">
+        <strong id="algoritma-basligi"></strong>
+        <div class="lejant">
+          <span><i class="karsilastir"></i>İşlenen düğüm / kenar</span>
+          <span><i class="aktif"></i>Sırada bekliyor</span>
+          <span><i class="ziyaret"></i>Ziyaret edildi (visited)</span>
+        </div>
+      </div>
+      <div id="sahne" class="sahne"></div>
+    </section>
+
+    <aside class="bilgi-paneli">
+      <h2>Şu an</h2>
+      <p id="durum-metni" class="durum-metni"></p>
+      <h2>Sözde kod (Pseudocode)</h2>
+      <ol id="kod-paneli" class="kod-paneli"></ol>
+      <div id="ek-bilgi"></div>
+    </aside>
+  </main>
+
+  <footer id="kontrol-cubugu" class="kontrol-cubugu"></footer>
+
+  <script src="../js/motor.js"></script>
+  <script src="../js/algoritmalar/graf.js"></script>
+  <script src="../js/sayfalar/graf.js"></script>
+</body>
+</html>
