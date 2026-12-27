@@ -1,5 +1,5 @@
 /* =========================================================
-   AlgoGörsel — Görselleştirme Motoru
+   Veri Yapıları — Görselleştirme Motoru
    ---------------------------------------------------------
    Fikir çok basit:
    1) Algoritma çalışırken her önemli anda "fotoğraf" çeker

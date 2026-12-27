@@ -1,4 +1,4 @@
-# AlgoGörsel
+# Veri Yapıları
 
 Veri yapıları ve algoritmaları (data structures & algorithms) adım adım görselleştiren Türkçe bir site.
 Kurulum gerekmez: `index.html` dosyasını tarayıcıda açmanız yeterli.
