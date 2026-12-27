@@ -4,31 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AlgoGörsel · Veri Yapıları ve Algoritmaları Görselleştirme</title>
+  <meta name="description" content="Veri yapılarını ve algoritmaları Türkçe açıklamalarla adım adım izleyin.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="ust-bar">
-    <a class="logo" href="index.html"><span class="logo-isaret">AG</span>AlgoGörsel</a>
-    <nav>
-      <a href="gorsellestirmeler/sablon.html">Kendi algoritmanı ekle</a>
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>AlgoGörsel</a>
+    <nav class="ust-menu" aria-label="Konular">
+      <a href="gorsellestirmeler/siralama.html">Sıralama</a>
+      <a href="gorsellestirmeler/arama.html">Arama</a>
+      <a href="gorsellestirmeler/liste.html">Liste</a>
+      <a href="gorsellestirmeler/bst.html">Ağaç</a>
+      <a href="gorsellestirmeler/graf.html">Graf</a>
+      <a href="gorsellestirmeler/sablon.html">Kendi algoritman</a>
     </nav>
+    <div class="ust-eylem">
+      <a class="metin-link" href="https://github.com/oktayakkurt/algoritma-gorsellestirme">GitHub</a>
+      <a class="dugme birincil" href="https://oktayakkurt.github.io/">Ana site</a>
+    </div>
   </header>
 
   <section class="giris">
-    <div class="giris-ic">
-      <h1>Veri yapılarını ve algoritmaları <em>adım adım</em> izleyin.</h1>
+    <div class="kap">
+      <h1>Veri yapıları ve algoritmalar, adım adım</h1>
       <p>Her adımda ne olduğunu Türkçe açıklamalarla görün, sözde kodu (pseudocode) satır satır takip edin, istediğiniz yerde durdurup geri sarın.</p>
-      <input id="arama" class="arama-kutusu" type="search" placeholder="Konu ara… (ör. sıralama, stack, bfs)" autocomplete="off">
+      <div class="giris-eylem">
+        <a class="dugme birincil" href="gorsellestirmeler/siralama.html">Sıralamayla başla
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="dugme ikincil" href="#konular">Tüm konular</a>
+      </div>
     </div>
   </section>
 
-  <main class="icerik">
-    <div class="kart-izgara" id="kartlar"></div>
-    <p class="sonuc-yok" id="sonuc-yok" hidden>Aramanızla eşleşen konu bulunamadı.</p>
+  <main class="icerik" id="konular">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <div>
+          <h2>Konular</h2>
+          <p>Bir konu seçin; her sayfada oynat, durdur ve geri sar.</p>
+        </div>
+        <input id="arama" class="arama-kutusu" type="search" placeholder="Konu ara… (ör. sıralama, stack, bfs)" autocomplete="off" aria-label="Konu ara">
+      </div>
+      <div class="kart-izgara" id="kartlar"></div>
+      <p class="sonuc-yok" id="sonuc-yok" hidden>Aramanızla eşleşen konu bulunamadı.</p>
+    </div>
   </main>
 
   <footer class="alt-bilgi">
-    Klavye kısayolları: <b>Boşluk</b> oynat/duraklat · <b>← →</b> adım adım · <b>Home / End</b> başa / sona.
+    <div class="kap">
+      <span>Klavye: <b>Boşluk</b> oynat / duraklat · <b>← →</b> adım adım · <b>Home / End</b> başa / sona</span>
+      <span><a href="https://oktayakkurt.github.io/">Oktay Akkurt</a> · <a href="https://github.com/oktayakkurt/algoritma-gorsellestirme">Kaynak kod</a></span>
+    </div>
   </footer>
 
   <script src="js/konular.js"></script>
@@ -50,7 +82,7 @@
             ${k.sayfa ? '' : '<span class="rozet">Yakında</span>'}
           </div>
           <div class="kart-govde">
-            <h3>${kacis(k.baslik)}</h3>
+            <h3>${kacis(k.baslik)}${k.sayfa ? ' <span aria-hidden="true">→</span>' : ''}</h3>
             <span class="ingilizce">${kacis(k.ing)}</span>
             <p>${kacis(k.aciklama)}</p>
             <div class="etiketler">${(k.etiketler || []).slice(0, 4).map((e) => `<span>${kacis(e)}</span>`).join('')}</div>
