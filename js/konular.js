@@ -8,7 +8,7 @@
      sayfa      : görselleştirme sayfasının yolu (yoksa kart "Yakında" görünür)
      etiketler  : kartta görünen etiketler (İngilizce terimler)
      ara        : yalnızca aramada kullanılan ek kelimeler (ör. Türkçe karşılıklar)
-     onizleme   : kart resmi → 'cubuk' | 'kutu' | 'liste' | 'agac' | 'graf' | 'hash' | 'heap' | 'kod'
+     onizleme   : kart resmi → 'cubuk' | 'kutu' | 'liste' | 'agac' | 'graf' | 'hash' | 'heap' | 'kod' | 'soru'
    ========================================================= */
 window.KONULAR = [
   {
@@ -55,6 +55,15 @@ window.KONULAR = [
     etiketler: ['graph', 'bfs', 'dfs', 'dijkstra', 'shortest path'],
     ara: ['graf', 'en kısa yol'],
     onizleme: 'graf',
+  },
+  {
+    baslik: D('Alıştırmalar', 'Exercises'), ing: D('Exercises', ''),
+    aciklama: D('25 konuda 250 özgün soru: kolay, orta, zor. Her birinde ipucu ve Python çözümü var.',
+      '250 original problems on 25 topics: easy, medium, hard. Each has a hint and a Python solution.'),
+    sayfa: 'gorsellestirmeler/alistirma.html',
+    etiketler: ['250 ' + D('soru', 'problems'), D('ipucu', 'hints'), 'Python'],
+    ara: ['alıştırma', 'soru', 'dynamic programming', 'greedy', 'trie', 'sliding window', 'backtracking', 'recursion'],
+    onizleme: 'soru',
   },
   {
     baslik: D('Kendi Algoritman', 'Your Own Algorithm'), ing: D('Template', ''),
@@ -117,6 +126,9 @@ window.ONIZLEMELER = {
     `<rect x="20" y="${8 + i * 22}" width="26" height="18" rx="3"/>` +
     (i % 2 === 0 ? `<path d="M46 ${17 + i * 22} L70 ${17 + i * 22}" class="cizgi"/><rect x="70" y="${8 + i * 22}" width="40" height="18" rx="3" class="${i === 2 ? 'v' : ''}"/>` : '')).join(''),
   heap: () => window.ONIZLEMELER.agac(),
+  soru: () => [0, 1, 2].map((i) =>
+    `<rect x="34" y="${12 + i * 28}" width="20" height="20" rx="5" class="${i === 0 ? 's' : i === 1 ? 'v' : ''}"/>` +
+    `<rect x="66" y="${18 + i * 28}" width="${[100, 74, 88][i]}" height="8" rx="4"/>`).join(''),
   kod: () => '<path d="M70 26 L44 50 L70 74" class="cizgi" style="stroke:var(--vurgu);stroke-width:8"/>' +
     '<path d="M130 26 L156 50 L130 74" class="cizgi" style="stroke:var(--vurgu);stroke-width:8"/>' +
     '<path d="M112 20 L88 80" class="cizgi" style="stroke-width:8"/>',

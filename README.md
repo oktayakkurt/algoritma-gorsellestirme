@@ -12,6 +12,7 @@ index.html                  Ana sayfa (konu kartları)
 css/style.css               Tüm stiller (renkler en üstteki :root içinde)
 js/motor.js                 Görselleştirme motoru: Kaydedici, Oynatici, hazır çizimler, yardımcılar
 js/konular.js               Ana sayfadaki kartların listesi
+js/alistirmalar*.js         Alıştırma soruları (25 konu × 10 soru, ipucu ve Python çözümü)
 js/algoritmalar/*.js        Algoritmaların kendisi (arayüzden bağımsız)
 js/sayfalar/*.js            Her sayfanın arayüz bağlantıları (düğmeler, girdi, çizim)
 gorsellestirmeler/*.html    Görselleştirme sayfaları
@@ -24,6 +25,7 @@ gorsellestirmeler/*.html    Görselleştirme sayfaları
 | Liste | Bağlı Liste (Linked List), Yığın (Stack), Kuyruk (Queue) |
 | İkili Arama Ağacı (BST) | Ekleme, arama, silme, in-order / pre-order / post-order |
 | Graf (Graph) | BFS, DFS, Dijkstra |
+| Alıştırmalar (Exercises) | 25 konuda 10’ar özgün soru (3 kolay, 4 orta, 3 zor) |
 | Şablon (Template) | En büyük elemanı bulma – kendi kodunuz için örnek |
 
 ## Nasıl çalışır?
@@ -68,6 +70,12 @@ Ağaç veya graf gibi farklı bir görünüm gerekiyorsa kendi çizim fonksiyonu
 - `sayiListesi(metin, {min, max, enAz, enFazla})` – "5, 3 8" → `[5, 3, 8]`, hatalıysa Türkçe mesajlı `Error`
 - `sayi(metin, {min, max})`, `rastgele(min, max)`, `rastgeleDizi(n, min, max)`, `rastgeleFarkli(n, min, max)`
 - `mesaj(el, metin, 'hata' | 'bilgi')`, `karmasiklikTablosu({ enIyi, ortalama, enKotu, bellek })`
+
+## Alıştırma eklemek
+
+`js/alistirmalar-1.js` … `-5.js` dosyalarında ilgili `ekle('konu', [...])` listesinin sonuna bir `s(...)` satırı ekleyin;
+alanların sırası `js/alistirmalar.js` dosyasının başında yazar.
+Belirli bir konu `gorsellestirmeler/alistirma.html#graf` biçiminde doğrudan açılabilir.
 
 ## İki dil (Türkçe / English)
 
