@@ -1,93 +1,132 @@
 # Veri Yapıları ve Algoritmalar
 
-Veri yapıları ve algoritmaları (data structures & algorithms) adım adım görselleştiren Türkçe / İngilizce bir site.
-Kurulum gerekmez: `index.html` dosyasını tarayıcıda açmanız yeterli.
+**[Türkçe başla](https://oktayakkurt.github.io/algoritma-gorsellestirme/?lang=tr) · [Explore in English](https://oktayakkurt.github.io/algoritma-gorsellestirme/?lang=en) · [Alıştırmaları aç](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/alistirma.html)**
 
-**Canlı site:** https://oktayakkurt.github.io/algoritma-gorsellestirme/
+Bir diziyi sıralarken hangi iki eleman karşılaştırılıyor? BFS ile DFS aynı grafı hangi sırayla dolaşıyor? Algoritmayı istediğiniz adımda durdurun, görseldeki değişimi inceleyin ve o anda çalışan sözde kod satırını takip edin.
 
-## Klasör yapısı
+> **English** · Explore data structures and algorithms step by step. Pause, rewind and follow the highlighted pseudocode. Practice with 250 exercises, each with a hint and a Python solution.
 
+## İlk deneme
+
+[Hızlı sıralamayı açın](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/siralama.html?algo=hizli) ve girdi olarak `5, 3, 8, 1, 4` yazın. Pivot seçildiğinde durun. Hangi elemanların pivotun solunda kalacağını tahmin edin, ardından **→** tuşuyla adım adım ilerleyerek tahmininizi kontrol edin.
+
+| Tuş | İşlev |
+| --- | --- |
+| **Boşluk** | Oynat veya duraklat |
+| **←** / **→** | Önceki veya sonraki adıma geç |
+| **Home** / **End** | İlk veya son adıma git |
+
+Oynatma hızını sayfadaki kontrollerden ayarlayabilirsiniz. Üst menüden seçtiğiniz dil sonraki ziyaretiniz için hatırlanır.
+
+## Konular
+
+| Konu | Neleri inceleyebilirsiniz? |
+| --- | --- |
+| [Sıralama](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/siralama.html) | Kabarcık (Bubble), Seçmeli (Selection), Eklemeli (Insertion), Birleştirmeli (Merge) ve Hızlı (Quick) sıralama |
+| [Arama](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/arama.html) | Doğrusal arama (Linear Search) ve ikili arama (Binary Search) |
+| [Liste, yığın ve kuyruk](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/liste.html) | Bağlı liste (Linked List), [yığın (Stack)](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/liste.html?mod=yigin) ve kuyruk (Queue) |
+| [İkili arama ağacı (BST)](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/bst.html) | Ekleme, arama, silme ve üç dolaşım sırası (in-order, pre-order, post-order) |
+| [Graf](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/graf.html) | Genişlik öncelikli arama (BFS), derinlik öncelikli arama (DFS) ve [Dijkstra ile en kısa yol](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/graf.html?algo=dijkstra) |
+| [Kendi algoritmanız](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/sablon.html) | Dizideki en büyük elemanı bulan örnek üzerinden yeni bir görselleştirme oluşturma |
+
+## Alıştırmalar
+
+**25 konu, 250 soru.** Her konuda 3 kolay, 4 orta ve 3 zor soru bulunur. Önce kendi çözümünüzü deneyin. Takıldığınızda ipucunu açın, ardından yaklaşımınızı Python çözümüyle karşılaştırın.
+
+[Tüm alıştırmalar](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/alistirma.html) · [Doğrudan graf sorularına geç](https://oktayakkurt.github.io/algoritma-gorsellestirme/gorsellestirmeler/alistirma.html#graf)
+
+## Bilgisayarınızda çalıştırma
+
+Kurulum veya derleme gerekmez. GitHub'da **Code → Download ZIP** seçeneğiyle projeyi indirin, arşivi çıkartın ve ana klasördeki `index.html` dosyasını tarayıcıda açın.
+
+Git kullanıyorsanız depoyu şu komutla klonlayabilirsiniz.
+
+```bash
+git clone https://github.com/oktayakkurt/algoritma-gorsellestirme.git
 ```
-index.html                  Ana sayfa (konu kartları)
-css/style.css               Tüm stiller (renkler en üstteki :root içinde)
-js/motor.js                 Görselleştirme motoru: Kaydedici, Oynatici, hazır çizimler, yardımcılar
-js/konular.js               Ana sayfadaki kartların listesi
-js/alistirmalar*.js         Alıştırma soruları (25 konu × 10 soru, ipucu ve Python çözümü)
-js/algoritmalar/*.js        Algoritmaların kendisi (arayüzden bağımsız)
-js/sayfalar/*.js            Her sayfanın arayüz bağlantıları (düğmeler, girdi, çizim)
-gorsellestirmeler/*.html    Görselleştirme sayfaları
-```
 
-| Sayfa | Algoritmalar |
-|---|---|
-| Sıralama (Sorting) | Kabarcık (Bubble), Seçmeli (Selection), Eklemeli (Insertion), Birleştirmeli (Merge), Hızlı (Quick) |
-| Arama (Searching) | Doğrusal (Linear), İkili (Binary) |
-| Liste | Bağlı Liste (Linked List), Yığın (Stack), Kuyruk (Queue) |
-| İkili Arama Ağacı (BST) | Ekleme, arama, silme, in-order / pre-order / post-order |
-| Graf (Graph) | BFS, DFS, Dijkstra |
-| Alıştırmalar (Exercises) | 25 konuda 10’ar özgün soru (3 kolay, 4 orta, 3 zor) |
-| Şablon (Template) | En büyük elemanı bulma – kendi kodunuz için örnek |
+## Geliştirici rehberi
 
-## Nasıl çalışır?
-
-Algoritma normal şekilde çalışır ve ekranda göstermek istediğiniz her anda bir **adım** (step) kaydeder:
+Algoritma çalışırken `Motor.Kaydedici` her adımın bir kopyasını saklar. `Motor.Oynatici` bu kayıtları sırayla gösterir. Böylece kullanıcı bir önceki adıma döndüğünde algoritmanın yeniden çalışması gerekmez.
 
 ```js
+const { D } = window.Motor;
 const k = new Motor.Kaydedici();
-k.kaydet(durum, satirNo, 'Türkçe açıklama');
+const dizi = [5, 3, 8];
+
+k.kaydet(
+  { dizi, renk: { 0: 'karsilastir', 1: 'karsilastir' } },
+  0,
+  D('5 ile 3 karşılaştırılıyor.', 'Comparing 5 and 3.')
+);
 ```
 
-- `durum` – çizim için gereken her şey (ör. `{ dizi, renk }`). Her kayıtta kopyalanır.
-- `satirNo` – sözde kodda (pseudocode) vurgulanacak satır (0'dan başlar, `-1` = yok).
-- `aciklama` – "Şu an" kutusunda görünen metin.
+Bu kayıt ilk iki elemanı vurgular. İkinci argüman, sözde kodda vurgulanacak satırın indeksidir. İlk satır için `0`, vurguyu kaldırmak için `-1` kullanın. Son argüman **Şu an** kutusunda gösterilir.
 
-`Motor.Oynatici` bu adımları oynatır; oynat/duraklat, ileri/geri, hız ve klavye kısayolları hazırdır.
+### Yeni bir algoritma ekleme
 
-## Kendi algoritmanızı eklemek (4 adım)
+1. [Algoritma örneğini](js/algoritmalar/ornek.js) aynı klasöre `benim.js` adıyla kopyalayın. `calistir()` içinde her önemli işlemde `kay(satır, açıklama, renkler)` çağırın ve sonunda `k.adimlar` döndürün.
+2. [HTML şablonunu](gorsellestirmeler/sablon.html) aynı klasöre `benim.html` adıyla kopyalayın. Sayfanın sonundaki algoritma ve arayüz betiklerinin yollarını güncelleyin.
+3. [Arayüz örneğini](js/sayfalar/sablon.js) aynı klasöre `benim.js` adıyla kopyalayın. `const algo = ...` satırında yeni algoritmanızı seçin.
+4. [Konu listesine](js/konular.js) yeni bir kart ekleyin. `KONULAR` dizisindeki diğer kartları örnek alarak `sayfa` alanını yeni HTML dosyanıza yönlendirin.
 
-1. **Algoritma:** `js/algoritmalar/ornek.js`'i kopyalayın (ör. `benim.js`). `calistir()` içine kendi kodunuzu
-   yazın ve önemli yerlerde `kay(satır, açıklama, renkler)` çağırın. Sonunda `k.adimlar` döndürün.
-2. **Sayfa:** `gorsellestirmeler/sablon.html`'i kopyalayın (ör. `benim.html`) ve alttaki `<script>`
-   satırlarını kendi dosyalarınıza çevirin.
-3. **Bağlantı:** `js/sayfalar/sablon.js`'i kopyalayın; `const algo = ...` satırını kendi algoritmanıza yönlendirin.
-4. **Ana sayfa:** `js/konular.js`'teki `KONULAR` listesine bir nesne ekleyin (`sayfa` alanı dosyanızı göstersin).
+<details>
+<summary><strong>Dosya ve klasörler</strong></summary>
 
-### Hazır çizimler
+| Yol | İçerik |
+| --- | --- |
+| [index.html](index.html) | Ana sayfa ve konu kartları |
+| [css/style.css](css/style.css) | Ortak stiller ve `:root` içindeki renkler |
+| [js/motor.js](js/motor.js) | Adım kaydı, oynatma, çizimler ve yardımcı işlevler |
+| [js/dil.js](js/dil.js) | Dil seçimi ve çeviriler |
+| [js/konular.js](js/konular.js) | Ana sayfadaki konu listesi |
+| [js/alistirmalar.js](js/alistirmalar.js) ve `alistirmalar-1.js` … `-5.js` | Soru biçimi ve soru bankası |
+| [js/algoritmalar/](js/algoritmalar/) | Arayüzden bağımsız algoritmalar |
+| [js/sayfalar/](js/sayfalar/) | Girdiler, düğmeler ve sayfaya özgü çizimler |
+| [gorsellestirmeler/](gorsellestirmeler/) | Görselleştirme sayfaları |
 
-| Fonksiyon | Beklediği durum | Kullanım |
-|---|---|---|
-| `Motor.ciz.cubuklar(el, durum)` | `{ dizi, renk?, sirali?, aralik? }` | Sıralama gibi dizi işlemleri |
-| `Motor.ciz.kutular(el, durum)` | `{ dizi, renk?, etiket?, aralik? }` | Arama, indeksli dizi |
+</details>
 
-`renk` bir nesnedir: `{ indeks: 'sinif' }`. Sınıflar: `karsilastir`, `degistir`, `sirali`, `kismi`, `pivot`, `aktif`
-(kutularda ayrıca `bulundu`, `silinecek`, `yeni`). `aralik: [sol, sag]` verilirse aralık dışı soluk çizilir.
+<details>
+<summary><strong>Çizimler ve yardımcı işlevler</strong></summary>
 
-Ağaç veya graf gibi farklı bir görünüm gerekiyorsa kendi çizim fonksiyonunuzu yazın;
-örnek olarak `js/sayfalar/bst.js` ve `js/sayfalar/graf.js` içindeki `ciz()` fonksiyonlarına bakın.
+| İşlev | Durum alanları | Kullanım |
+| --- | --- | --- |
+| `Motor.ciz.cubuklar(el, durum)` | `{ dizi, renk?, sirali?, aralik? }` | Değerleri çubuk boylarıyla karşılaştırma |
+| `Motor.ciz.kutular(el, durum)` | `{ dizi, renk?, etiket?, aralik? }` | Elemanları indeksleriyle gösterme |
 
-### Yardımcılar (`Motor.yardim`)
+`?` ile işaretlenen alanlar isteğe bağlıdır. Örneğin `renk: { 2: 'pivot' }` üçüncü elemanı vurgular. `aralik: [sol, sag]` aralığın dışındaki elemanları soluk gösterir.
 
-- `sayiListesi(metin, {min, max, enAz, enFazla})` – "5, 3 8" → `[5, 3, 8]`, hatalıysa Türkçe mesajlı `Error`
-- `sayi(metin, {min, max})`, `rastgele(min, max)`, `rastgeleDizi(n, min, max)`, `rastgeleFarkli(n, min, max)`
-- `mesaj(el, metin, 'hata' | 'bilgi')`, `karmasiklikTablosu({ enIyi, ortalama, enKotu, bellek })`
+- Ortak sınıflar `karsilastir`, `degistir`, `sirali`, `kismi`, `pivot` ve `aktif` olarak tanımlanır.
+- Kutularda ayrıca `bulundu`, `silinecek` ve `yeni` kullanılabilir.
+- Özel çizimler için [ağaç](js/sayfalar/bst.js) ve [graf](js/sayfalar/graf.js) sayfalarındaki `ciz()` işlevlerini inceleyin.
 
-## Alıştırma eklemek
+| `Motor.yardim` işlevi | Görevi |
+| --- | --- |
+| `sayiListesi(metin, {min, max, enAz, enFazla})` | `"5, 3 8"` girdisini `[5, 3, 8]` dizisine dönüştürür. Geçersiz girdide hata verir. |
+| `sayi(metin, {min, max})` | Tek bir sayıyı doğrular. |
+| `rastgele(min, max)`, `rastgeleDizi(n, min, max)`, `rastgeleFarkli(n, min, max)` | Rastgele sayı, sayı dizisi veya tekrarsız dizi üretir. |
+| `mesaj(el, metin, tur)` | `hata` veya `bilgi` mesajı gösterir. |
+| `karmasiklikTablosu({ enIyi, ortalama, enKotu, bellek })` | Zaman ve bellek karmaşıklığını tabloya dönüştürür. |
 
-`js/alistirmalar-1.js` … `-5.js` dosyalarında ilgili `ekle('konu', [...])` listesinin sonuna bir `s(...)` satırı ekleyin;
-alanların sırası `js/alistirmalar.js` dosyasının başında yazar.
-Belirli bir konu `gorsellestirmeler/alistirma.html#graf` biçiminde doğrudan açılabilir.
+</details>
 
-## İki dil (Türkçe / English)
+<details>
+<summary><strong>Alıştırma ve çeviri ekleme</strong></summary>
 
-Üst bardaki **English / Türkçe** bağlantısı dili değiştirir; seçim hatırlanır. Adrese `?lang=en` ya da `?lang=tr` eklenerek
-belirli bir dil doğrudan açılabilir. Dil altyapısı `js/dil.js` dosyasındadır (her sayfada `motor.js`'ten önce yüklenir).
+**Yeni soru** eklemek için `js/alistirmalar-1.js` ile `js/alistirmalar-5.js` arasındaki dosyalarda ilgili `ekle('konu', [...])` listesini bulun. Listenin sonuna bir `s(...)` çağrısı ekleyin. Alan sırasını [alistirmalar.js](js/alistirmalar.js) dosyasının başında bulabilirsiniz.
 
-- **JavaScript'te:** `D('Türkçe metin', 'English text')`. Algoritma dosyalarında `const { D } = window.Motor;` ile alınır.
-  İngilizce vermezseniz Türkçe metin kullanılır.
-- **HTML'de:** `<h2 data-en="Input">Girdi</h2>`. Ayrıca `data-en-placeholder`, `data-en-aria` ve `data-en-href` desteklenir.
-  İçinde giriş kutusu olan etiketlerde yalnızca yazıyı `<span data-en="...">` içine alın.
+**İki dilli metinler** için her sayfada `dil.js` dosyasını `motor.js` dosyasından önce yükleyin. JavaScript içinde `D('Girdi', 'Input')` kullanın. İngilizce karşılık verilmezse Türkçe metin gösterilir.
 
-## İpucu
+```html
+<h2 data-en="Input">Girdi</h2>
+<label>
+  <span data-en="Numbers">Sayılar</span>
+  <input placeholder="Sayı girin" data-en-placeholder="Enter numbers">
+</label>
+```
 
-Sayfalara URL ile algoritma seçtirebilirsiniz: `gorsellestirmeler/siralama.html?algo=hizli`,
-`graf.html?algo=dijkstra`, `liste.html?mod=yigin`.
+Bağlantılar için `data-en-href`, erişilebilirlik etiketleri için `data-en-aria` kullanabilirsiniz. Sayfayı belirli bir dilde açmak için adrese `?lang=en` veya `?lang=tr` ekleyin. Adreste zaten bir parametre varsa `&lang=en` biçimini kullanın.
+
+</details>
+
