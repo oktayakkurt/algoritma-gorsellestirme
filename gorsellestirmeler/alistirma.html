@@ -34,21 +34,25 @@
   <section class="giris alistirma-giris">
     <div class="kap">
       <h1 data-en="Exercises">Alıştırmalar</h1>
-      <p data-en="25 topics with 10 problems each, from easy to hard. Try it yourself first, then open the hint, and the solution last.">25 konu, her konuda kolaydan zora 10 soru. Önce kendiniz deneyin, sonra ipucunu, en son çözümü açın.</p>
+      <p data-en="25 topics, 10 problems each. Try it yourself first, then open the hint, and the solution last.">25 konu, her konuda 10 soru. Önce kendiniz deneyin, sonra ipucuna, en son çözüme bakın.</p>
+      <div class="genel-ilerleme">
+        <span class="ilerleme-cubugu" aria-hidden="true"><i id="genel-cubuk"></i></span>
+        <span id="ilerleme" aria-live="polite"></span>
+      </div>
     </div>
   </section>
 
   <main class="icerik">
     <div class="kap alistirma-duzen">
       <aside class="alistirma-yan">
-        <input id="arama" class="arama-kutusu" type="search" placeholder="Soru ara… (ör. pencere, bfs)" data-en-placeholder="Search… (e.g. window, bfs)" autocomplete="off" aria-label="Soru ara" data-en-aria="Search exercises">
-        <div class="sekmeler" id="zorluk" role="group" aria-label="Zorluk" data-en-aria="Difficulty"></div>
-        <p class="ilerleme-metni" id="ilerleme" aria-live="polite"></p>
+        <input id="arama" class="arama-kutusu" type="search" placeholder="Tüm sorularda ara…" data-en-placeholder="Search all problems…" autocomplete="off" aria-label="Soru ara" data-en-aria="Search exercises">
+        <label class="konu-sec-etiket"><span data-en="Topic">Konu</span>
+          <select id="konu-sec"></select>
+        </label>
         <nav id="konu-listesi" class="konu-listesi" aria-label="Alıştırma konuları" data-en-aria="Exercise topics"></nav>
       </aside>
-      <div>
+      <div class="alistirma-ana">
         <div id="sorular"></div>
-        <p class="sonuc-yok" id="sonuc-yok" hidden data-en="No exercises match your search.">Aramanızla eşleşen soru bulunamadı.</p>
       </div>
     </div>
   </main>
